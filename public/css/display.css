@@ -1,0 +1,327 @@
+/* Waiting Hall Display Screen Styles */
+body.display-screen {
+  background-color: #0b132b;
+  color: #ffffff;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-header {
+  background: linear-gradient(90deg, #0a1128 0%, #1c2541 50%, #0a1128 100%);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #d4af37;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.tv-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tv-emblem {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.tv-title h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.tv-title p {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  letter-spacing: 0.2px;
+}
+
+.tv-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tv-clock {
+  text-align: right;
+}
+
+.tv-time {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #38bdf8;
+  font-family: 'Courier New', monospace;
+}
+
+.tv-date {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+/* Audio Control pill on TV screen */
+.sound-toggle-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.sound-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sound-toggle-btn.active {
+  background: #059669;
+  border-color: #34d399;
+}
+
+/* Main Display Layout: 2 Columns */
+.tv-main-container {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 20px;
+  padding: 20px 28px;
+  overflow: hidden;
+}
+
+/* Left Column: Now Serving Grid */
+.tv-serving-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f1f5f9;
+  border-left: 4px solid #38bdf8;
+  padding-left: 12px;
+}
+
+.tv-counters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  flex: 1;
+}
+
+.tv-counter-card {
+  background: #1c2541;
+  border: 2px solid #334155;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.tv-counter-card.active-serving {
+  border-color: #38bdf8;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+.tv-counter-card.just-called {
+  animation: tv-flash 2.5s 3;
+  border-color: #f59e0b !important;
+}
+
+@keyframes tv-flash {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(245, 158, 11, 0); border-color: #f59e0b; }
+  50% { transform: scale(1.025); box-shadow: 0 0 35px rgba(245, 158, 11, 0.7); border-color: #fbbf24; }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(245, 158, 11, 0); border-color: #f59e0b; }
+}
+
+.tv-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+}
+
+.tv-counter-num {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tv-counter-dept {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  max-width: 65%;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-card-body {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.tv-token-large {
+  font-size: 3.4rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #f8fafc;
+  line-height: 1.1;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.tv-counter-card.active-serving .tv-token-large {
+  color: #34d399;
+}
+
+.tv-citizen-name {
+  font-size: 1rem;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+.tv-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 8px;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.tv-counter-card.idle-counter {
+  opacity: 0.65;
+  background: #111827;
+  border-style: dashed;
+}
+
+.tv-counter-card.idle-counter .tv-token-large {
+  font-size: 1.8rem;
+  color: #64748b;
+  letter-spacing: 1px;
+}
+
+/* Right Column: Upcoming Queue */
+.tv-upcoming-section {
+  background: #162035;
+  border-radius: 14px;
+  border: 1px solid #334155;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tv-queue-item {
+  background: #1f2c4c;
+  border-left: 4px solid #38bdf8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s;
+}
+
+.tv-queue-item.priority {
+  border-left-color: #a855f7;
+  background: #282142;
+}
+
+.tv-queue-token {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.tv-queue-details {
+  text-align: right;
+}
+
+.tv-queue-dept {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.tv-queue-badge {
+  font-size: 0.7rem;
+  color: #c084fc;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Bottom Ticker */
+.tv-bottom-ticker {
+  background: #070d1e;
+  border-top: 2px solid #1e293b;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tv-ticker-tag {
+  background: #dc2626;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.tv-ticker-content {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tv-ticker-text {
+  display: inline-block;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}

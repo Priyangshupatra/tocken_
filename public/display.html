@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Waiting Hall Display | Digital Queue Screen</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/display.css">
+</head>
+<body class="display-screen">
+
+  <!-- Top Display Header -->
+  <header class="tv-header">
+    <div class="tv-brand">
+      <div class="tv-emblem">🏛️</div>
+      <div class="tv-title">
+        <h1>Citizen Service Center &bull; Live Queue Display</h1>
+        <p>District Administrative Complex &bull; Seva Kendra</p>
+      </div>
+    </div>
+    <div class="tv-meta">
+      <!-- Portal Home Return Link -->
+      <a href="/" target="_top" onclick="if (window.parent && window.parent.switchTab) { window.parent.switchTab('portal'); return false; }" class="sound-toggle-btn" style="text-decoration: none;" title="Return to Portal Home">
+        <span>&larr;</span>
+        <span>Portal Home</span>
+      </a>
+
+      <!-- Audio Toggle Button -->
+      <button id="btnSoundToggle" class="sound-toggle-btn" title="Toggle audio chime and voice announcements">
+        <span id="soundIcon">🔊</span>
+        <span id="soundText">Sound Enabled</span>
+      </button>
+
+      <div class="tv-clock">
+        <div class="tv-time" id="tvTime">--:--:--</div>
+        <div class="tv-date" id="tvDate">---, -- --- ----</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Display Screen Grid -->
+  <main class="tv-main-container">
+
+    <!-- Left: Now Serving Counters Grid -->
+    <section class="tv-serving-section">
+      <div class="tv-section-title">
+        <span>Now Serving at Counters</span>
+        <span style="font-size: 0.8rem; color: #38bdf8; font-weight: normal; text-transform: none;">
+          Please proceed immediately when your token is called
+        </span>
+      </div>
+
+      <div class="tv-counters-grid" id="tvCountersGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Right: Upcoming In Queue -->
+    <section class="tv-upcoming-section">
+      <div class="tv-section-title" style="border-left-color: #a855f7;">
+        <span>Next In Line</span>
+      </div>
+
+      <div class="tv-queue-list" id="tvUpcomingQueue">
+        <div style="text-align: center; color: #64748b; padding: 30px 10px;">
+          No citizens currently in waiting line.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Notice Ticker -->
+  <footer class="tv-bottom-ticker">
+    <div class="tv-ticker-tag">OFFICIAL NOTICE</div>
+    <div class="tv-ticker-content">
+      <div class="tv-ticker-text">
+        📢 Senior Citizens (60+) and Persons with Disabilities (PwD) are granted fast-track priority at Counter 05. &bull; Please keep your original identification, identity cards, photocopies, and requisite fees ready before your token is called. &bull; For public grievances or assistance, visit Reception Counter 06.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/display.js"></script>
+</body>
+</html>

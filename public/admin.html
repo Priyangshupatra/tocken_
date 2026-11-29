@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin & Supervisor Center | Digital Queue Analytics</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gov-navy-900);
+      line-height: 1.1;
+    }
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    /* Counters Matrix */
+    .counters-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .counter-matrix-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .counter-matrix-card.open {
+      border-top: 4px solid var(--gov-green-600);
+    }
+    .counter-matrix-card.paused {
+      border-top: 4px solid var(--gov-amber-500);
+    }
+    .counter-matrix-card.closed {
+      border-top: 4px solid var(--gov-red-600);
+      opacity: 0.75;
+    }
+
+    /* Master Table */
+    .table-responsive {
+      overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .admin-table th {
+      background: #f8fafc;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--gov-navy-800);
+      border-bottom: 2px solid var(--border-color);
+      white-space: nowrap;
+    }
+    .admin-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    .admin-table tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Official Top Bar -->
+  <div class="gov-top-bar">
+    <div class="official-badge">
+      <span class="emblem">🏛️</span>
+      <span>DISTRICT SUPERVISOR & ADMINISTRATOR PORTAL &bull; AUDIT & METRICS</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <div id="adminUserSessionBadge" style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; color: #ffffff; display: flex; align-items: center; gap: 8px;">
+        <span>🛡️ Administrator: <strong id="adminSessionName" style="color: #fef08a;">District Administrator</strong></span>
+        <button id="btnAdminLogout" onclick="handleAdminLogout()" class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.72rem; background: rgba(239, 68, 68, 0.3); border-color: #ef4444; color: #ffffff;">Sign Out</button>
+      </div>
+      <a href="/" target="_top" onclick="if (window.parent && window.parent.switchTab) { window.parent.switchTab('portal'); return false; }" style="color: #ffffff; text-decoration: none; font-size: 0.82rem;">&larr; Back to Portal</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="gov-header">
+    <div class="gov-brand">
+      <div class="gov-logo-badge">📊</div>
+      <div class="gov-title">
+        <h1>Administrative Oversight & Queue Control</h1>
+        <p>Real-time counter surveillance, service efficiency analytics & audit registers</p>
+      </div>
+    </div>
+    <div class="gov-nav-links">
+      <a href="/kiosk.html" target="_blank">🖨️ Kiosk</a>
+      <a href="/display.html" target="_blank">📺 Waiting Display</a>
+      <a href="/counter.html" target="_blank">👨‍💼 Counter Desk</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Action Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+      <div>
+        <h2 style="font-size: 1.4rem; color: var(--gov-navy-900);">Today's Operational Summary</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted);" id="dateLabel">Date: --/--/----</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="btnAdminIssue" class="btn btn-primary" style="background: var(--gov-navy-800); border-color: var(--gov-gold-500);">
+          ➕ Issue Token (Admin Authority)
+        </button>
+        <button id="btnBatchConfirm" class="btn btn-success">
+          ✔ Batch Confirm Completed
+        </button>
+        <button id="btnSeedDemo" class="btn btn-secondary">
+          🧪 Seed Demo Queue
+        </button>
+        <a id="btnExportCsv" href="/api/admin/export-csv" class="btn btn-secondary" download>
+          📥 Export Official CSV Report
+        </a>
+        <button id="btnResetQueue" class="btn btn-danger">
+          ⚠️ Reset Queue
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Total Tokens Issued</div>
+        <div class="kpi-val" id="kpiIssued">0</div>
+        <div class="kpi-sub">Total citizens registered</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Waiting in Lobby</div>
+        <div class="kpi-val" id="kpiWaiting" style="color: var(--gov-amber-500);">0</div>
+        <div class="kpi-sub">Citizens awaiting call</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Now At Counters</div>
+        <div class="kpi-val" id="kpiServing" style="color: var(--gov-blue-500);">0</div>
+        <div class="kpi-sub">Tokens in active service</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Completed Services</div>
+        <div class="kpi-val" id="kpiCompleted" style="color: var(--gov-green-600);">0</div>
+        <div class="kpi-sub">Disposed applications</div>
+      </div>
+      <div class="kpi-card" style="border-left: 4px solid var(--gov-green-600);">
+        <div class="kpi-title">Admin Confirmed</div>
+        <div class="kpi-val" id="kpiAdminConfirmed" style="color: var(--gov-green-600);">0</div>
+        <div class="kpi-sub">Officially authorized by admin</div>
+      </div>
+      <div class="kpi-card" style="border-left: 4px solid var(--gov-amber-500);">
+        <div class="kpi-title">Pending Confirmation</div>
+        <div class="kpi-val" id="kpiPendingConfirm" style="color: var(--gov-amber-500);">0</div>
+        <div class="kpi-sub">Awaiting admin sign-off</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">No-Shows / Missed</div>
+        <div class="kpi-val" id="kpiNoShow" style="color: var(--gov-red-600);">0</div>
+        <div class="kpi-sub">Did not report to counter</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Avg Citizen Wait</div>
+        <div class="kpi-val" id="kpiAvgWait">0m</div>
+        <div class="kpi-sub">From issue to call</div>
+      </div>
+    </div>
+
+    <!-- Real-time Counters Matrix -->
+    <div class="gov-card" style="margin-bottom: 24px;">
+      <div class="gov-card-header">
+        <div class="gov-card-title">🖥️ Service Counter Live Status Matrix</div>
+        <div style="font-size: 0.82rem; color: var(--text-muted);">Real-time monitoring across all counters</div>
+      </div>
+      <div class="gov-card-body">
+        <div class="counters-matrix-grid" id="countersMatrix">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Master Daily Token Register -->
+    <div class="gov-card">
+      <div class="gov-card-header">
+        <div class="gov-card-title">📋 Master Token Audit Register</div>
+        <button id="btnRefreshTokens" class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;">
+          🔄 Refresh Register
+        </button>
+      </div>
+      <div class="gov-card-body">
+
+        <!-- Search and Filters -->
+        <div class="filter-bar">
+          <input type="text" id="tableSearch" class="form-control" style="max-width: 260px;" placeholder="🔍 Search Token # or Citizen Name...">
+          <select id="filterStatus" class="form-control" style="max-width: 200px;">
+            <option value="ALL">All Statuses</option>
+            <option value="WAITING">Waiting in Line</option>
+            <option value="CALLED">Called to Counter</option>
+            <option value="SERVING">Now Serving</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="PENDING_CONFIRMATION">⚠️ Pending Admin Confirmation</option>
+            <option value="ADMIN_CONFIRMED">✅ Confirmed by Admin</option>
+            <option value="NO_SHOW">No Show</option>
+            <option value="TRANSFERRED">Transferred</option>
+          </select>
+          <select id="filterCategory" class="form-control" style="max-width: 180px;">
+            <option value="ALL">All Categories</option>
+            <option value="general">General</option>
+            <option value="senior">Senior Citizen</option>
+            <option value="disability">Differently Abled (PwD)</option>
+            <option value="pregnant">Expectant Mother</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Token #</th>
+                <th>Department</th>
+                <th>Citizen Name</th>
+                <th>Category</th>
+                <th>Queue Status</th>
+                <th>Admin Authority & Confirmation</th>
+                <th>Counter</th>
+                <th>Officer</th>
+                <th>Issued At</th>
+                <th>Notes / Remarks</th>
+                <th style="text-align: right; min-width: 180px;">Admin Authority Action</th>
+              </tr>
+            </thead>
+            <tbody id="tokensTableBody">
+              <tr>
+                <td colspan="11" style="text-align: center; padding: 30px; color: var(--text-muted);">
+                  Loading master records...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= SYSTEM USERS & COUNTER STAFF MANAGEMENT ================= -->
+    <div class="gov-card" style="margin-top: 24px;">
+      <div class="gov-card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <div class="gov-card-title">👥 System Users & Counter Staff Management</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Manage official login accounts for counter operators and administrative personnel</div>
+        </div>
+        <button id="btnOpenCreateUserModal" class="btn btn-primary" style="font-size: 0.82rem; padding: 6px 14px;">
+          ➕ Add Officer / Staff User
+        </button>
+      </div>
+      <div class="gov-card-body">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Full Name & Designation</th>
+                <th>System Role</th>
+                <th>Assigned Desk</th>
+                <th>Department</th>
+                <th>Created Date</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr>
+                <td colspan="7" style="text-align: center; padding: 18px; color: var(--text-muted);">
+                  Loading user accounts...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= ADD OFFICER / USER MODAL ================= -->
+  <div class="modal-overlay" id="createUserModal">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="gov-card-header">
+        <div class="gov-card-title">➕ Add New System User / Staff Account</div>
+        <button class="btn btn-secondary" style="padding: 2px 8px;" id="btnCloseCreateUserModal">&times;</button>
+      </div>
+      <div class="gov-card-body">
+        <div id="createUserError" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 8px 12px; border-radius: 4px; font-size: 0.82rem; margin-bottom: 12px;"></div>
+
+        <form id="createUserForm" onsubmit="handleCreateUserSubmit(event)">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="newUsername">Username:</label>
+            <input type="text" id="newUsername" class="form-control" placeholder="e.g. officer3" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="newPassword">Password:</label>
+            <input type="password" id="newPassword" class="form-control" placeholder="Enter secure password" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="newName">Full Name & Title:</label>
+            <input type="text" id="newName" class="form-control" placeholder="e.g. K. Deshmukh (Inspector)" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="newRole">System Role:</label>
+            <select id="newRole" class="form-control" style="font-weight: 600;">
+              <option value="officer">👨‍💼 Counter Officer / Staff</option>
+              <option value="admin">🛡️ Administrator / Supervisor</option>
+              <option value="citizen">👤 Citizen User</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="newCounterId">Assigned Counter Desk (Optional):</label>
+            <select id="newCounterId" class="form-control">
+              <option value="">-- No Specific Counter Assigned --</option>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="newDesignation">Designation & Department:</label>
+            <input type="text" id="newDesignation" class="form-control" placeholder="e.g. Identity Registrar &bull; Civil Registry">
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" id="btnCancelCreateUser">Cancel</button>
+            <button type="submit" class="btn btn-success">Save User Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN AUTHENTICATION BARRIER MODAL ================= -->
+  <div class="modal-overlay" id="adminAuthBarrier" style="background: rgba(10, 25, 47, 0.9); z-index: 3000;">
+    <div class="modal-content" style="max-width: 440px;">
+      <div class="gov-card-header" style="background: linear-gradient(135deg, #0a192f 0%, #173860 100%); color: #ffffff;">
+        <div class="gov-card-title">🛡️ District Administrator Authority Required</div>
+      </div>
+      <div class="gov-card-body">
+        <p style="font-size: 0.88rem; color: #475569; margin-bottom: 14px;">
+          This workstation contains sovereign government oversight, master token registers, official completion and confirmation controls. <strong>The Admin section is strictly restricted to District Administrators only.</strong>
+        </p>
+
+        <!-- Warning shown when a non-admin account (like officer or citizen) is active -->
+        <div id="adminNonAdminWarning" style="display: none; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 14px;">
+          <strong>⛔ Non-Admin Account Detected:</strong> You are currently logged in as <span id="currentNonAdminRole" style="font-weight: 700;">Officer</span>. The Admin section is ONLY accessible to District Administrator accounts. Please enter District Administrator credentials below to proceed.
+        </div>
+
+        <div id="adminBarrierError" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 8px 12px; border-radius: 4px; font-size: 0.82rem; margin-bottom: 12px;"></div>
+
+        <form id="adminBarrierForm" onsubmit="handleAdminBarrierLogin(event)">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="barrierAdminUser">Administrator Username:</label>
+            <input type="text" id="barrierAdminUser" class="form-control" value="admin" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="barrierAdminPass">Administrator Password:</label>
+            <input type="password" id="barrierAdminPass" class="form-control" value="admin123" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-weight: 700; padding: 10px; background: #1e3a8a;">
+            🔐 Sign In as District Administrator
+          </button>
+        </form>
+
+        <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-top: 14px; font-size: 0.78rem; color: #64748b;">
+          <strong>⚡ Default Admin Login:</strong> <code>admin / admin123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN COMPLETE & CONFIRM MODAL ================= -->
+  <div class="modal-overlay" id="adminCompleteModal">
+    <div class="modal-content">
+      <div class="gov-card-header">
+        <div class="gov-card-title">🏛️ Administrator Completion & Confirmation Authority</div>
+        <button class="btn btn-secondary" style="padding: 2px 8px;" id="btnCloseAdminCompleteModal">&times;</button>
+      </div>
+      <div class="gov-card-body">
+        <p style="margin-bottom: 12px; font-size: 0.95rem;">
+          You are officially completing and confirming Token <strong id="adminModalTokenNum" style="color: var(--gov-navy-900); font-size: 1.15rem;">--</strong>.
+        </p>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 14px; font-size: 0.88rem;">
+          <div>Citizen: <strong id="adminModalCitizenName">--</strong> &bull; Dept: <strong id="adminModalDeptName">--</strong></div>
+          <div style="color: #64748b; margin-top: 3px;">Current Status: <span id="adminModalCurrentStatus" class="badge badge-waiting">--</span></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adminOfficerName">Authorized Administrator Name / Designation:</label>
+          <input type="text" id="adminOfficerName" class="form-control" value="District Administrator" placeholder="e.g. Chief Executive Officer / SDM">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adminCompleteNotes">Official Confirmation Resolution & Remarks:</label>
+          <textarea id="adminCompleteNotes" class="form-control" rows="3" placeholder="e.g. Application verified, statutory requirements completed, and official confirmation granted."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button class="btn btn-secondary" id="btnCancelAdminComplete">Cancel</button>
+          <button class="btn btn-success" id="btnConfirmAdminComplete">✔ Authorize, Complete & Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN ISSUE TOKEN MODAL ================= -->
+  <div class="modal-overlay" id="adminIssueModal">
+    <div class="modal-content">
+      <div class="gov-card-header">
+        <div class="gov-card-title">➕ Issue Token (Admin Authority)</div>
+        <button class="btn btn-secondary" style="padding: 2px 8px;" id="btnCloseAdminIssueModal">&times;</button>
+      </div>
+      <div class="gov-card-body">
+        <p style="margin-bottom: 12px; font-size: 0.9rem; color: var(--text-muted);">
+          Issue a priority or standard token directly from the Administrator center.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="adminIssueDept">Select Department / Service:</label>
+          <select id="adminIssueDept" class="form-control" style="font-weight: 600;">
+            <!-- Rendered dynamically -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminIssueCitizenName">Citizen Name:</label>
+          <input type="text" id="adminIssueCitizenName" class="form-control" placeholder="Enter citizen full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminIssuePhone">Mobile Number (Optional):</label>
+          <input type="tel" id="adminIssuePhone" class="form-control" placeholder="10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminIssueCategory">Priority Category:</label>
+          <select id="adminIssueCategory" class="form-control">
+            <option value="general">Standard Citizen (General)</option>
+            <option value="senior">👴 Senior Citizen (60+ Fast-track Priority)</option>
+            <option value="disability">♿ Differently Abled / PwD (Priority)</option>
+            <option value="pregnant">🤱 Expectant Mother / Infant Care (Priority)</option>
+          </select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+          <button class="btn btn-secondary" id="btnCancelAdminIssue">Cancel</button>
+          <button class="btn btn-primary" id="btnConfirmAdminIssue">Issue Official Token</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

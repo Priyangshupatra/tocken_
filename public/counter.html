@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter Officer Workstation | Digital Queue Terminal</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    .counter-layout {
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    @media (max-width: 900px) {
+      .counter-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Counter Selector Bar */
+    .counter-top-control {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .counter-select-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Active Serving Card */
+    .active-token-card {
+      background: #ffffff;
+      border: 2px solid var(--gov-navy-600);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .active-token-card.serving {
+      border-color: var(--gov-green-600);
+    }
+    .token-headline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .token-display-box {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--gov-navy-900);
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+    .token-timer-box {
+      text-align: right;
+    }
+    .token-timer {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gov-blue-500);
+      font-family: monospace;
+    }
+    
+    .citizen-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+    .citizen-info-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.92rem;
+    }
+    .citizen-info-table td:first-child {
+      color: var(--text-muted);
+      font-weight: 600;
+      width: 32%;
+    }
+
+    /* Action Toolbar */
+    .action-toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Empty state card */
+    .no-active-token {
+      background: #f8fafc;
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .no-active-token h3 {
+      font-size: 1.3rem;
+      color: var(--gov-navy-800);
+      margin-bottom: 8px;
+    }
+    .no-active-token p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    /* Waiting queue side list */
+    .queue-list-container {
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    .queue-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.15s;
+    }
+    .queue-item-row:hover {
+      background: #f8fafc;
+    }
+    .queue-item-row.is-priority {
+      background: #faf5ff;
+      border-left: 4px solid var(--gov-purple-600);
+    }
+    .token-badge-sm {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gov-navy-900);
+    }
+    .token-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Official Top Bar -->
+  <div class="gov-top-bar">
+    <div class="official-badge">
+      <span class="emblem">🏛️</span>
+      <span>OFFICER SERVICE WORKSTATION &bull; CITIZEN COUNTER TERMINAL</span>
+    </div>
+    <div>
+      <a href="/" target="_top" onclick="if (window.parent && window.parent.switchTab) { window.parent.switchTab('portal'); return false; }" style="color: #ffffff; text-decoration: none; font-size: 0.82rem;">&larr; Back to Portal</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="gov-header">
+    <div class="gov-brand">
+      <div class="gov-logo-badge">👨‍💼</div>
+      <div class="gov-title">
+        <h1>Counter Officer Desk</h1>
+        <p>Queue calling, citizen document processing & token lifecycle workstation</p>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <div id="counterOfficerAuthBadge" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 6px 12px; font-size: 0.82rem; display: flex; align-items: center; gap: 8px;">
+        <span>👨‍💼 Officer: <strong id="officerSessionBadge" style="color: #1e40af;">A. Sharma</strong></span>
+        <button id="btnCounterLogout" onclick="handleCounterLogout()" class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.72rem;">Sign Out</button>
+      </div>
+      <div class="gov-nav-links">
+        <a href="/kiosk.html" target="_blank">🖨️ Kiosk</a>
+        <a href="/display.html" target="_blank">📺 Display</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Counter Select Bar -->
+    <div class="counter-top-control">
+      <div class="counter-select-group">
+        <label for="counterSelect" class="form-label" style="margin-bottom: 0;">Select Counter:</label>
+        <select id="counterSelect" class="form-control" style="width: 280px; font-weight: 600;">
+          <option value="">Loading counters...</option>
+        </select>
+      </div>
+
+      <div class="counter-select-group">
+        <label for="officerNameInput" class="form-label" style="margin-bottom: 0;">Officer In-Charge:</label>
+        <input type="text" id="officerNameInput" class="form-control" style="width: 240px;" placeholder="Officer Name">
+      </div>
+
+      <div class="counter-select-group">
+        <label class="form-label" style="margin-bottom: 0;">Status:</label>
+        <select id="counterStatusSelect" class="form-control" style="width: 140px; font-weight: 600;">
+          <option value="OPEN">🟢 Open</option>
+          <option value="PAUSED">🟡 Break</option>
+          <option value="CLOSED">🔴 Closed</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Main 2-column layout -->
+    <div class="counter-layout">
+
+      <!-- Left Column: Active Token & Action Buttons -->
+      <div>
+        <div id="activeTokenContainer">
+          <!-- Rendered via JS: active token card or no-active-token empty state -->
+        </div>
+
+        <!-- Counter Information & Scope -->
+        <div class="gov-card">
+          <div class="gov-card-header">
+            <div class="gov-card-title">ℹ️ Counter Configuration & Assigned Services</div>
+          </div>
+          <div class="gov-card-body" id="counterConfigInfo" style="font-size: 0.9rem; color: var(--text-muted);">
+            Select a counter above to begin calling citizens.
+          </div>
+          <div style="padding: 10px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 0.82rem; color: #475569;">
+            🛡️ <strong>Operating Authority Notice:</strong> Counter officers attend citizens and complete desk services. Official token confirmation & final approval authority is reserved exclusively for the District Administrator.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Waiting Queue for this Counter -->
+      <div>
+        <div class="gov-card">
+          <div class="gov-card-header">
+            <div class="gov-card-title">
+              <span>⏳ Waiting Queue</span>
+              <span class="badge badge-waiting" id="waitingBadge">0 in line</span>
+            </div>
+            <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;" id="btnRefreshQueue">
+              🔄 Refresh
+            </button>
+          </div>
+          <div class="queue-list-container" id="waitingQueueList">
+            <div style="text-align: center; padding: 30px; color: var(--text-muted);">
+              Select a counter to view waiting citizens.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Complete Service Modal -->
+  <div class="modal-overlay" id="completeModal">
+    <div class="modal-content">
+      <div class="gov-card-header">
+        <div class="gov-card-title">✅ Complete Desk Service</div>
+        <button class="btn btn-secondary" style="padding: 2px 8px;" id="btnCloseCompleteModal">&times;</button>
+      </div>
+      <div class="gov-card-body">
+        <div style="background: #eff6ff; border-left: 4px solid #3b82f6; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-size: 0.88rem; color: #1e3a8a;">
+          Desk service for Token <strong id="completeTokenNum">--</strong> will be completed and saved.
+          <div style="font-size: 0.8rem; color: #475569; margin-top: 3px;">
+            ℹ️ Official token confirmation & sign-off is performed by the Administrator.
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="completionNotes">Resolution Remarks / Action Taken (Optional):</label>
+          <textarea id="completionNotes" class="form-control" rows="3" placeholder="e.g. Documents verified, fee receipt issued, file forwarded for approval."></textarea>
+        </div>
+        <div class="form-group" style="margin-top: 14px; background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+          <label class="form-label" for="selectNextAfterComplete" style="font-weight: 700; color: var(--gov-navy-900);">
+            🎯 Select Token to Call Next (After Completion):
+          </label>
+          <select id="selectNextAfterComplete" class="form-control" style="font-weight: 600; font-size: 0.95rem;">
+            <option value="auto">✨ Complete & Auto-Call Next in Priority Line</option>
+            <option value="none">⏹️ Complete Only (Stay Available at Desk)</option>
+            <!-- Populated dynamically with waiting tokens -->
+          </select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button class="btn btn-secondary" id="btnCancelComplete">Cancel</button>
+          <button class="btn btn-success" id="btnConfirmComplete">Complete Desk Service</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transfer Token Modal -->
+  <div class="modal-overlay" id="transferModal">
+    <div class="modal-content">
+      <div class="gov-card-header">
+        <div class="gov-card-title">🔀 Transfer Token to Another Department</div>
+        <button class="btn btn-secondary" style="padding: 2px 8px;" id="btnCloseTransferModal">&times;</button>
+      </div>
+      <div class="gov-card-body">
+        <p style="margin-bottom: 12px; font-size: 0.92rem;">
+          Transfer Token <strong id="transferTokenNum">--</strong> to another service counter (e.g. Fee Cashier or Document Verification).
+          The citizen will be placed in the target department's queue with elevated priority pass.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="targetDeptSelect">Target Department / Counter Pool:</label>
+          <select id="targetDeptSelect" class="form-control" style="font-weight: 600;">
+            <!-- Loaded dynamically -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="transferNotes">Transfer Reason / Instruction Notes:</label>
+          <input type="text" id="transferNotes" class="form-control" placeholder="e.g. Application verified, sent for government fee payment">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button class="btn btn-secondary" id="btnCancelTransfer">Cancel</button>
+          <button class="btn btn-primary" id="btnConfirmTransfer">Transfer Citizen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Counter Officer Login Barrier Modal (Standalone or Direct Access) -->
+  <div class="modal-overlay" id="counterAuthBarrier" style="background: rgba(10, 25, 47, 0.88); z-index: 3000;">
+    <div class="modal-content" style="max-width: 440px;">
+      <div class="gov-card-header" style="background: linear-gradient(135deg, #0a192f 0%, #173860 100%); color: #ffffff;">
+        <div class="gov-card-title">👨‍💼 Counter Officer Authentication Required</div>
+      </div>
+      <div class="gov-card-body">
+        <p style="font-size: 0.88rem; color: #475569; margin-bottom: 14px;">
+          Government service counter desks are restricted to authorized desk officers and staff. Please sign in to proceed.
+        </p>
+
+        <div id="counterLoginError" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 8px 12px; border-radius: 4px; font-size: 0.82rem; margin-bottom: 12px;"></div>
+
+        <form id="counterBarrierForm" onsubmit="handleCounterLoginSubmit(event)">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="barrierUsername">Officer Username:</label>
+            <input type="text" id="barrierUsername" class="form-control" value="user" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="barrierPassword">Officer Password:</label>
+            <input type="password" id="barrierPassword" class="form-control" value="user123" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-weight: 700; padding: 10px;">
+            🔐 Sign In to Counter Workstation
+          </button>
+        </form>
+
+        <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-top: 14px; font-size: 0.78rem; color: #64748b;">
+          <strong>⚡ Default Officer Login:</strong> <code>user / user123</code> (or <code>officer / officer123</code>)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/counter.js"></script>
+</body>
+</html>

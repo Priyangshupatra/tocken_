@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Queue Management System | Government Citizen Service Portal</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    body {
+      background: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Unified Localhost Navigation Tabs Bar */
+    .unified-tabs-bar {
+      background: #0a192f;
+      border-bottom: 2px solid var(--gov-gold-500);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .unified-tab {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .unified-tab:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .unified-tab.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+    }
+
+    .tab-badge-pill {
+      font-size: 0.65rem;
+      background: var(--gov-gold-500);
+      color: #0a192f;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Workstation Views & Full-Height Embeds */
+    .tab-view {
+      width: 100%;
+    }
+
+    .workstation-view {
+      display: none;
+      flex-direction: column;
+      height: calc(100vh - 105px);
+      min-height: 680px;
+      width: 100%;
+      background: #ffffff;
+    }
+
+    .workstation-toolbar {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 8px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #334155;
+      font-size: 0.86rem;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .workstation-toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .btn-toolbar {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-toolbar:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .btn-toolbar-home {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .btn-toolbar-home:hover {
+      background: #1d4ed8;
+    }
+
+    .workstation-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      flex: 1;
+      background: #f8fafc;
+    }
+
+    /* Hero Section with Live Search */
+    .portal-hero {
+      background: linear-gradient(135deg, #0a192f 0%, #173860 100%);
+      color: #ffffff;
+      padding: 44px 20px 36px;
+      text-align: center;
+      border-bottom: 3px solid var(--gov-gold-500);
+      position: relative;
+    }
+
+    .portal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid var(--gov-gold-500);
+      color: #fef08a;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .portal-hero h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .portal-hero p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    /* Live Search Card */
+    .live-search-card {
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 760px;
+      margin: 0 auto;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: left;
+    }
+
+    .live-search-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .live-search-header strong {
+      font-size: 1rem;
+      color: var(--gov-navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 1.25rem;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .live-search-input {
+      width: 100%;
+      padding: 14px 44px 14px 46px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .live-search-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 14px;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    /* Live Search Results Dropdown */
+    .live-search-results {
+      margin-top: 14px;
+      max-height: 380px;
+      overflow-y: auto;
+      display: none;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+    }
+
+    .search-result-item {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      transition: all 0.15s;
+    }
+
+    .search-result-item:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .result-token-code {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+    }
+
+    /* Live Stats Ribbon */
+    .stats-ribbon {
+      margin: 32px 0 24px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gov-navy-800);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Terminals & Gateways Grid */
+    .terminals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-top: 18px;
+      margin-bottom: 40px;
+    }
+
+    .terminal-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .terminal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gov-blue-500);
+    }
+
+    .terminal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+    }
+
+    .card-kiosk::before {
+      background: var(--gov-navy-600);
+    }
+
+    .card-display::before {
+      background: #0284c7;
+    }
+
+    .card-counter::before {
+      background: var(--gov-green-600);
+    }
+
+    .card-admin::before {
+      background: var(--gov-purple-600);
+    }
+
+    .terminal-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .card-kiosk .terminal-icon {
+      background: #eff6ff;
+    }
+
+    .card-display .terminal-icon {
+      background: #e0f2fe;
+    }
+
+    .card-counter .terminal-icon {
+      background: #ecfdf5;
+    }
+
+    .card-admin .terminal-icon {
+      background: #f3e8ff;
+    }
+
+    .terminal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gov-navy-900);
+      margin-bottom: 8px;
+    }
+
+    .terminal-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .terminal-action {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gov-navy-700);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .terminal-card:hover .terminal-action {
+      color: var(--gov-blue-500);
+    }
+
+    /* Citizen Document Checklist */
+    .guide-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .guide-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-dept-code {
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--gov-navy-800);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .guide-card h4 {
+      font-size: 1rem;
+      color: var(--gov-navy-900);
+      margin-bottom: 8px;
+    }
+
+    .doc-list {
+      list-style: none;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    .doc-list li {
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Footer */
+    .gov-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 30px 20px;
+      margin-top: auto;
+      border-top: 3px solid var(--gov-gold-500);
+      font-size: 0.85rem;
+    }
+
+    /* Auth Modal & Login Overlay */
+    .auth-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 25, 47, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .auth-modal-dialog {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      animation: modalSlideIn 0.2s ease-out;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .auth-modal-header {
+      background: linear-gradient(135deg, #0a192f 0%, #173860 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--gov-gold-500);
+    }
+
+    .auth-modal-tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .auth-modal-tab {
+      flex: 1;
+      padding: 12px 6px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #64748b;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .auth-modal-tab:hover {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .auth-modal-tab.active {
+      color: #1e3a8a;
+      background: #ffffff;
+      border-bottom-color: #2563eb;
+    }
+
+    .auth-modal-body {
+      padding: 20px 24px;
+    }
+
+    .auth-notice-banner {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: #1e3a8a;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-form-group {
+      margin-bottom: 14px;
+    }
+
+    .auth-form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .auth-form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      transition: border-color 0.15s;
+      box-sizing: border-box;
+    }
+
+    .auth-form-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .quick-creds-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
+    .quick-cred-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 4px 6px 4px 0;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .quick-cred-btn:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .auth-error-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Official Top Bar -->
+  <div class="gov-top-bar">
+    <div class="official-badge">
+      <span class="emblem">🏛️</span>
+      <span>GOVERNMENT CITIZEN SERVICES &bull; DISTRICT ADMINISTRATIVE COMPLEX</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-size: 0.8rem; color: #34d399; font-weight: 600;">● Unified Localhost (Port 3000) Active</span>
+      <div id="liveClock" style="font-family: monospace; font-size: 0.85rem; color: #fef08a;">--:--:--</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="gov-header" style="border-bottom: none;">
+    <div class="gov-brand">
+      <div class="gov-logo-badge">⚡</div>
+      <div class="gov-title">
+        <h1>Digital Queue Management System (DQMS)</h1>
+        <p>Unified Citizen Services &bull; Single Localhost e-Governance Platform</p>
+      </div>
+    </div>
+    <div style="font-size: 0.82rem; color: #64748b; text-align: right;">
+      <span>District Portal &bull; All Workstations Integrated</span>
+    </div>
+  </header>
+
+  <!-- ================= UNIFIED LOCALHOST NAVIGATION TABS BAR ================= -->
+  <nav class="unified-tabs-bar">
+    <button class="unified-tab active" data-tab="portal" onclick="switchTab('portal')">
+      <span>🔍</span>
+      <span>Live Search & Portal</span>
+    </button>
+    <button class="unified-tab" data-tab="kiosk" onclick="switchTab('kiosk')">
+      <span>🖨️</span>
+      <span>Citizen Kiosk</span>
+    </button>
+    <button class="unified-tab" data-tab="display" onclick="switchTab('display')">
+      <span>📺</span>
+      <span>Waiting TV Display</span>
+    </button>
+    <button class="unified-tab" data-tab="counter" onclick="switchTab('counter')">
+      <span>👨‍💼</span>
+      <span>Counter Officer Desk</span>
+      <span class="tab-badge-pill" id="counterTabPill"
+        style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid #38bdf8;">Staff</span>
+    </button>
+    <button class="unified-tab" data-tab="admin" id="tabBtnAdmin" onclick="switchTab('admin')">
+      <span>📊</span>
+      <span>Admin Center</span>
+      <span class="tab-badge-pill" id="adminTabPill"
+        style="background: rgba(234, 179, 8, 0.2); color: #fef08a; border: 1px solid #eab308;">🔒 Admin Only</span>
+    </button>
+
+    <!-- Unified Auth Controls on Top Navigation Bar -->
+    <div id="navAuthContainer" style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+      <!-- Logged Out State Button -->
+      <button class="unified-tab" id="btnNavLogin" onclick="openLoginModal()"
+        style="background: rgba(212, 175, 55, 0.2); border-color: var(--gov-gold-500); color: #fef08a;">
+        <span>🔑</span>
+        <span>Login / Sign In</span>
+      </button>
+
+      <!-- Logged In State Badge & Logout -->
+      <div id="navUserBadge" style="display: none; align-items: center; gap: 8px;">
+        <span id="navRoleBadge" class="tab-badge-pill" style="background: #10b981; color: #ffffff;">OFFICER</span>
+        <span id="navUserName"
+          style="color: #f1f5f9; font-size: 0.85rem; font-weight: 600; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">User</span>
+        <button class="btn-toolbar" onclick="logoutCurrentSession()" title="Logout"
+          style="padding: 4px 8px; font-size: 0.76rem; background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5;">
+          <span>🚪 Logout</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= VIEW 1: HOME & LIVE SEARCH PORTAL ================= -->
+  <div id="view-portal" class="tab-view active">
+
+    <!-- Hero Section with Prominent Live Search -->
+    <section class="portal-hero">
+      <div class="portal-badge">Official e-Governance Service Portal</div>
+      <h1>District Citizen Queue & Service Gateway</h1>
+      <p>Search any active token in real-time, or choose an operational workstation below to proceed.</p>
+
+      <!-- Prominent Live Search Box -->
+      <div class="live-search-card">
+        <div class="live-search-header">
+          <strong>🔍 Real-Time Token & Citizen Search</strong>
+          <span style="font-size: 0.78rem; color: #64748b;">Search by Token #, Citizen Name, Mobile, or Service</span>
+        </div>
+
+        <div class="search-input-wrapper">
+          <span class="search-input-icon">🔍</span>
+          <input type="text" id="liveSearchInput" class="live-search-input"
+            placeholder="Type Token # (e.g. REV-101), Citizen Name, or Department..." autocomplete="off">
+          <button id="btnClearSearch" class="search-clear-btn">&times;</button>
+        </div>
+
+        <!-- Real-Time Dropdown Results -->
+        <div id="liveSearchResults" class="live-search-results">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Portal Content -->
+    <main class="container">
+
+      <!-- Live Quick Stats Ribbon -->
+      <div class="stats-ribbon">
+        <div class="stat-item">
+          <div class="stat-val" id="statIssued">0</div>
+          <div class="stat-lbl">Tokens Issued Today</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statWaiting" style="color: var(--gov-amber-500);">0</div>
+          <div class="stat-lbl">Citizens In Lobby</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statServing" style="color: var(--gov-blue-500);">0</div>
+          <div class="stat-lbl">Now At Desks</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statCompleted" style="color: var(--gov-green-600);">0</div>
+          <div class="stat-lbl">Completed Today</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statAvgWait">0 min</div>
+          <div class="stat-lbl">Avg Wait Time</div>
+        </div>
+      </div>
+
+      <!-- The 4 Main Workstation Options -->
+      <div style="margin-top: 18px;">
+        <h2 style="font-size: 1.45rem; color: var(--gov-navy-900); margin-bottom: 4px;">
+          🖥️ Operational Workstations & System Portals
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Click any workstation option below to launch directly within this localhost:
+        </p>
+
+        <div class="terminals-grid">
+
+          <!-- 1. Citizen Kiosk Gateway -->
+          <div onclick="switchTab('kiosk')" class="terminal-card card-kiosk">
+            <div class="terminal-icon">🖨️</div>
+            <h3 class="terminal-title">Citizen Self-Service Kiosk</h3>
+            <p class="terminal-desc">Touchscreen ticket dispenser for visiting citizens. Service department selection,
+              Senior Citizen & PwD priority passes, and 80mm thermal receipt printing.</p>
+            <span class="terminal-action">Open Kiosk Dispenser &rarr;</span>
+          </div>
+
+          <!-- 2. TV Display Gateway -->
+          <div onclick="switchTab('display')" class="terminal-card card-display">
+            <div class="terminal-icon">📺</div>
+            <h3 class="terminal-title">Waiting Hall Public TV Display</h3>
+            <p class="terminal-desc">Full-screen 1080p display for lobby waiting rooms. Shows called tokens per counter,
+              airport dual-tone chimes, voice speech announcements, and upcoming queue.</p>
+            <span class="terminal-action">Launch TV Display &rarr;</span>
+          </div>
+
+          <!-- 3. Counter Officer Gateway -->
+          <div onclick="switchTab('counter')" class="terminal-card card-counter">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div class="terminal-icon">👨‍💼</div>
+              <span class="tab-badge-pill" style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc;">🔒
+                Officer Login Required</span>
+            </div>
+            <h3 class="terminal-title">Counter Officer Workstation</h3>
+            <p class="terminal-desc">Dedicated desk terminal for administrative officers. Call next priority citizen,
+              recall audio announcement, start service stopwatch, complete token with remarks, or transfer.</p>
+            <span class="terminal-action">Access Officer Desk &rarr;</span>
+          </div>
+
+          <!-- 4. Admin Gateway -->
+          <div onclick="switchTab('admin')" class="terminal-card card-admin">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div class="terminal-icon">📊</div>
+              <span class="tab-badge-pill" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">🔒 Admin
+                Authority Required</span>
+            </div>
+            <h3 class="terminal-title">Supervisor & Admin Center</h3>
+            <p class="terminal-desc">Official token completion and confirmation authority, real-time counter
+              surveillance, master token audit register with filters, queue reset, and CSV report download.</p>
+            <span class="terminal-action">Open Admin Dashboard &rarr;</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Citizen Services Directory & Required Documents Guide -->
+      <section style="margin-top: 10px; margin-bottom: 40px;">
+        <h2 style="font-size: 1.35rem; color: var(--gov-navy-900); margin-bottom: 4px;">
+          📑 Citizen Service Directory & Prerequisite Documents
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Please ensure all prerequisite photocopies and original documents are ready before your token is called:
+        </p>
+
+        <div class="guide-cards">
+          <div class="guide-card">
+            <span class="guide-dept-code">REV</span>
+            <h4>Revenue & Land Records</h4>
+            <ul class="doc-list">
+              <li>✔ Original Title Deed / Sale Deed</li>
+              <li>✔ Property Tax Paid Receipt</li>
+              <li>✔ Aadhaar / Identity Proof</li>
+              <li>✔ Encumbrance Certificate (EC)</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <span class="guide-dept-code">ID</span>
+            <h4>Civil Registry & Identity</h4>
+            <ul class="doc-list">
+              <li>✔ Birth / Hospital Discharge Slip</li>
+              <li>✔ Parent's Identity Documents</li>
+              <li>✔ Proof of Address / Domicile</li>
+              <li>✔ Two Passport Size Photographs</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <span class="guide-dept-code">TRN</span>
+            <h4>Transport & Driving Licenses</h4>
+            <ul class="doc-list">
+              <li>✔ Form 1 / Medical Fitness Cert</li>
+              <li>✔ Age & Address Proof Copy</li>
+              <li>✔ Learner's License Certificate</li>
+              <li>✔ Vehicle Insurance & RC Book</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <span class="guide-dept-code">WEL</span>
+            <h4>Social Welfare & Pensions</h4>
+            <ul class="doc-list">
+              <li>✔ Senior Citizen Proof of Age (60+)</li>
+              <li>✔ Disability Medical Certificate</li>
+              <li>✔ Bank Passbook / IFSC Copy</li>
+              <li>✔ Ration Card / Income Certificate</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Official Footer -->
+    <footer class="gov-footer">
+      <div
+        style="max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div>
+          <div style="font-weight: 700; color: #ffffff; margin-bottom: 4px;">District Administrative Citizen Service
+            Complex</div>
+          <div>Official Digital Queue Management System &bull; Standards Compliant &bull; Accessible e-Governance</div>
+        </div>
+        <div style="text-align: right;">
+          <div>Hours: Mon - Fri: 09:00 AM – 05:00 PM | Sat: 09:00 AM – 01:00 PM</div>
+          <div style="color: #64748b; font-size: 0.8rem; margin-top: 4px;">Unified Single Localhost:
+            http://localhost:3000</div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ================= VIEW 2: KIOSK DISPENSER ================= -->
+  <div id="view-kiosk" class="workstation-view">
+    <div class="workstation-toolbar">
+      <div class="workstation-toolbar-title">
+        <button class="btn-toolbar btn-toolbar-home" onclick="switchTab('portal')">&larr; Return to Live Search &
+          Portal</button>
+        <span>🖨️ Citizen Touchscreen Ticket Dispenser (80mm Thermal Receipt Slip)</span>
+      </div>
+      <div>
+        <a href="/kiosk.html" target="_blank" class="btn-toolbar">↗ Fullscreen Window</a>
+      </div>
+    </div>
+    <iframe id="frame-kiosk" class="workstation-frame" data-src="/kiosk.html"></iframe>
+  </div>
+
+  <!-- ================= VIEW 3: TV DISPLAY ================= -->
+  <div id="view-display" class="workstation-view">
+    <div class="workstation-toolbar">
+      <div class="workstation-toolbar-title">
+        <button class="btn-toolbar btn-toolbar-home" onclick="switchTab('portal')">&larr; Return to Live Search &
+          Portal</button>
+        <span>📺 Public Waiting Hall TV Queue Display (Voice & Audio Chime)</span>
+      </div>
+      <div>
+        <a href="/display.html" target="_blank" class="btn-toolbar">↗ Fullscreen Window</a>
+      </div>
+    </div>
+    <iframe id="frame-display" class="workstation-frame" data-src="/display.html"></iframe>
+  </div>
+
+  <!-- ================= VIEW 4: COUNTER DESK ================= -->
+  <div id="view-counter" class="workstation-view">
+    <div class="workstation-toolbar">
+      <div class="workstation-toolbar-title">
+        <button class="btn-toolbar btn-toolbar-home" onclick="switchTab('portal')">&larr; Return to Live Search &
+          Portal</button>
+        <span>👨‍💼 Counter Officer Workstation (Call, Stopwatch, Notes, Transfer)</span>
+      </div>
+      <div>
+        <a href="/counter.html" target="_blank" class="btn-toolbar">↗ Fullscreen Window</a>
+      </div>
+    </div>
+    <iframe id="frame-counter" class="workstation-frame" data-src="/counter.html"></iframe>
+  </div>
+
+  <!-- ================= VIEW 5: ADMIN CENTER ================= -->
+  <div id="view-admin" class="workstation-view">
+    <div class="workstation-toolbar">
+      <div class="workstation-toolbar-title">
+        <button class="btn-toolbar btn-toolbar-home" onclick="switchTab('portal')">&larr; Return to Live Search &
+          Portal</button>
+        <span>📊 Administrative Oversight & Token Complete / Confirm Authority</span>
+      </div>
+      <div>
+        <a href="/admin.html" target="_blank" class="btn-toolbar">↗ Fullscreen Window</a>
+      </div>
+    </div>
+    <iframe id="frame-admin" class="workstation-frame" data-src="/admin.html"></iframe>
+  </div>
+
+  <!-- ================= AUTHENTICATION & LOGIN MODAL ================= -->
+  <div id="authModalBackdrop" class="auth-modal-backdrop">
+    <div class="auth-modal-dialog">
+      <!-- Modal Header -->
+      <div class="auth-modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 1.3rem;">🏛️</span>
+          <div>
+            <div style="font-weight: 800; font-size: 1rem; letter-spacing: 0.5px;">GOVERNMENT PORTAL LOGIN</div>
+            <div style="font-size: 0.72rem; color: #cbd5e1;">Digital Queue Management System &bull; Single Localhost
+            </div>
+          </div>
+        </div>
+        <button onclick="closeLoginModal()"
+          style="background: none; border: none; color: #ffffff; font-size: 1.4rem; cursor: pointer; padding: 0 4px; line-height: 1;">&times;</button>
+      </div>
+
+      <!-- Segmented Role Tabs -->
+      <div class="auth-modal-tabs">
+        <button class="auth-modal-tab" data-auth-tab="officer" onclick="selectAuthTab('officer')">
+          <span>👨‍💼</span>
+          <span>Staff / Officer</span>
+        </button>
+        <button class="auth-modal-tab" data-auth-tab="admin" onclick="selectAuthTab('admin')">
+          <span>🛡️</span>
+          <span>Administrator</span>
+        </button>
+        <button class="auth-modal-tab" data-auth-tab="citizen" onclick="selectAuthTab('citizen')">
+          <span>👤</span>
+          <span>Citizen User</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="auth-modal-body">
+        <!-- Reason Banner (Shown when redirection from protected tab) -->
+        <div id="authNoticeBanner" class="auth-notice-banner" style="display: none;">
+          <span id="authNoticeText">Please sign in to continue</span>
+        </div>
+
+        <!-- Error Alert -->
+        <div id="authErrorAlert" class="auth-error-alert"></div>
+
+        <!-- 1. SIGN IN FORM -->
+        <form id="authLoginForm" onsubmit="handleAuthLogin(event)">
+          <div class="auth-form-group">
+            <label for="authUsername" id="authUsernameLabel">Officer Username</label>
+            <input type="text" id="authUsername" class="auth-form-input" placeholder="Enter username"
+              autocomplete="username" required>
+          </div>
+
+          <div class="auth-form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" class="auth-form-input" placeholder="Enter password"
+              autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" id="btnAuthSubmit" class="btn btn-primary"
+            style="width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem; font-weight: 700; margin-top: 6px;">
+            🔐 Sign In to Workstation
+          </button>
+        </form>
+
+        <!-- 2. CITIZEN REGISTRATION SECTION (Toggled in Citizen Tab) -->
+        <div id="citizenRegisterSection" style="display: none; margin-top: 10px;">
+          <form onsubmit="handleCitizenRegister(event)">
+            <div class="auth-form-group">
+              <label for="regCitizenName">Citizen Full Name</label>
+              <input type="text" id="regCitizenName" class="auth-form-input" placeholder="e.g. Ramesh Kumar" required>
+            </div>
+            <div class="auth-form-group">
+              <label for="regCitizenPhone">Mobile Number</label>
+              <input type="tel" id="regCitizenPhone" class="auth-form-input" placeholder="e.g. 9876543210" required>
+            </div>
+            <div class="auth-form-group">
+              <label for="regCitizenUsername">Choose Username</label>
+              <input type="text" id="regCitizenUsername" class="auth-form-input" placeholder="Choose a username"
+                required>
+            </div>
+            <div class="auth-form-group">
+              <label for="regCitizenPassword">Choose Password</label>
+              <input type="password" id="regCitizenPassword" class="auth-form-input" placeholder="Create a password"
+                required>
+            </div>
+            <button type="submit" class="btn btn-success"
+              style="width: 100%; justify-content: center; padding: 12px; font-weight: 700;">
+              📝 Create Citizen Account
+            </button>
+          </form>
+        </div>
+
+        <!-- Citizen Toggle Link -->
+        <div id="citizenToggleWrap" style="display: none; text-align: center; margin-top: 14px; font-size: 0.82rem;">
+          <a href="#" id="citizenToggleLink" onclick="toggleCitizenForm(event)"
+            style="color: #2563eb; font-weight: 600; text-decoration: none;">
+            New Citizen? Create an account &rarr;
+          </a>
+        </div>
+
+        <!-- 1-Click Quick Demo Credentials Hint -->
+        <div class="quick-creds-box">
+          <div style="font-weight: 700; margin-bottom: 4px; color: #1e293b;">⚡ 1-Click Demo Login Credentials:</div>
+          <button type="button" class="quick-cred-btn" onclick="fillQuickCreds('admin', 'admin123')">
+            <span>🛡️ Admin:</span> <code>admin / admin123</code>
+          </button>
+          <button type="button" class="quick-cred-btn" onclick="fillQuickCreds('user', 'user123')">
+            <span>👨‍💼 Officer:</span> <code>user / user123</code>
+          </button>
+          <button type="button" class="quick-cred-btn" onclick="fillQuickCreds('citizen', 'citizen123')">
+            <span>👤 Citizen:</span> <code>citizen / citizen123</code>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    // Live Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+      }) + ' | ' + now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ================= AUTHENTICATION & SESSION MANAGEMENT =================
+    let currentAuthTab = 'officer';
+    let pendingTargetTab = null;
+    let isRegisterMode = false;
+
+    function getAuthToken() {
+      return localStorage.getItem('gov_auth_token') || null;
+    }
+
+    function getAuthUser() {
+      try {
+        const raw = localStorage.getItem('gov_auth_user');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setAuthSession(token, user) {
+      localStorage.setItem('gov_auth_token', token);
+      localStorage.setItem('gov_auth_user', JSON.stringify(user));
+      updateAuthNavUI();
+    }
+
+    function clearAuthSession() {
+      localStorage.removeItem('gov_auth_token');
+      localStorage.removeItem('gov_auth_user');
+      updateAuthNavUI();
+    }
+
+    function updateAuthNavUI() {
+      const user = getAuthUser();
+      const btnNavLogin = document.getElementById('btnNavLogin');
+      const navUserBadge = document.getElementById('navUserBadge');
+      const navRoleBadge = document.getElementById('navRoleBadge');
+      const navUserName = document.getElementById('navUserName');
+      const counterTabPill = document.getElementById('counterTabPill');
+      const adminTabPill = document.getElementById('adminTabPill');
+      const tabBtnAdmin = document.getElementById('tabBtnAdmin');
+
+      if (user && user.username) {
+        if (btnNavLogin) btnNavLogin.style.display = 'none';
+        if (navUserBadge) {
+          navUserBadge.style.display = 'flex';
+          navUserName.textContent = user.name || user.username;
+
+          if (user.role === 'admin') {
+            navRoleBadge.textContent = 'ADMIN';
+            navRoleBadge.style.background = '#eab308';
+            navRoleBadge.style.color = '#0a192f';
+            if (tabBtnAdmin) tabBtnAdmin.style.display = 'inline-flex';
+            if (adminTabPill) {
+              adminTabPill.textContent = '✓ Admin Active';
+              adminTabPill.style.background = '#22c55e';
+              adminTabPill.style.color = '#ffffff';
+            }
+            if (counterTabPill) {
+              counterTabPill.textContent = '✓ Staff';
+              counterTabPill.style.background = '#38bdf8';
+              counterTabPill.style.color = '#0a192f';
+            }
+          } else if (user.role === 'officer') {
+            navRoleBadge.textContent = 'OFFICER';
+            navRoleBadge.style.background = '#3b82f6';
+            navRoleBadge.style.color = '#ffffff';
+            // Admin section ONLY for admin: hide tab for counter officer
+            if (tabBtnAdmin) tabBtnAdmin.style.display = 'none';
+            if (counterTabPill) {
+              counterTabPill.textContent = '✓ Logged In';
+              counterTabPill.style.background = '#22c55e';
+              counterTabPill.style.color = '#ffffff';
+            }
+          } else {
+            navRoleBadge.textContent = 'CITIZEN';
+            navRoleBadge.style.background = '#10b981';
+            navRoleBadge.style.color = '#ffffff';
+            // Admin section ONLY for admin: hide tab for citizen
+            if (tabBtnAdmin) tabBtnAdmin.style.display = 'none';
+          }
+        }
+      } else {
+        if (btnNavLogin) btnNavLogin.style.display = 'inline-flex';
+        if (navUserBadge) navUserBadge.style.display = 'none';
+        if (tabBtnAdmin) tabBtnAdmin.style.display = 'inline-flex';
+        if (counterTabPill) {
+          counterTabPill.textContent = '🔒 Staff';
+          counterTabPill.style.background = 'rgba(56, 189, 248, 0.2)';
+          counterTabPill.style.color = '#7dd3fc';
+        }
+        if (adminTabPill) {
+          adminTabPill.textContent = '🔒 Admin Only';
+          adminTabPill.style.background = 'rgba(234, 179, 8, 0.2)';
+          adminTabPill.style.color = '#fef08a';
+        }
+      }
+    }
+
+    // Modal Display Controls
+    window.openLoginModal = function (role = 'officer', reasonMessage = '') {
+      const modal = document.getElementById('authModalBackdrop');
+      const banner = document.getElementById('authNoticeBanner');
+      const bannerText = document.getElementById('authNoticeText');
+      const errorAlert = document.getElementById('authErrorAlert');
+
+      if (errorAlert) errorAlert.style.display = 'none';
+
+      if (reasonMessage && banner && bannerText) {
+        bannerText.textContent = reasonMessage;
+        banner.style.display = 'flex';
+      } else if (banner) {
+        banner.style.display = 'none';
+      }
+
+      selectAuthTab(role);
+      modal.style.display = 'flex';
+    };
+
+    window.closeLoginModal = function () {
+      const modal = document.getElementById('authModalBackdrop');
+      modal.style.display = 'none';
+      pendingTargetTab = null;
+    };
+
+    window.selectAuthTab = function (role) {
+      currentAuthTab = role;
+      document.querySelectorAll('.auth-modal-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.authTab === role);
+      });
+
+      const userLabel = document.getElementById('authUsernameLabel');
+      const submitBtn = document.getElementById('btnAuthSubmit');
+      const citizenWrap = document.getElementById('citizenToggleWrap');
+      const citizenReg = document.getElementById('citizenRegisterSection');
+      const loginForm = document.getElementById('authLoginForm');
+      const errorAlert = document.getElementById('authErrorAlert');
+
+      if (errorAlert) errorAlert.style.display = 'none';
+
+      isRegisterMode = false;
+      if (citizenReg) citizenReg.style.display = 'none';
+      if (loginForm) loginForm.style.display = 'block';
+
+      if (role === 'admin') {
+        userLabel.textContent = 'Administrator Username';
+        submitBtn.innerHTML = '🛡️ Sign In as District Administrator';
+        citizenWrap.style.display = 'none';
+        document.getElementById('authUsername').value = 'admin';
+        document.getElementById('authPassword').value = 'admin123';
+      } else if (role === 'officer') {
+        userLabel.textContent = 'Counter Officer Username';
+        submitBtn.innerHTML = '👨‍💼 Sign In to Counter Desk';
+        citizenWrap.style.display = 'none';
+        document.getElementById('authUsername').value = 'user';
+        document.getElementById('authPassword').value = 'user123';
+      } else {
+        userLabel.textContent = 'Citizen Username / Mobile';
+        submitBtn.innerHTML = '👤 Sign In as Citizen';
+        citizenWrap.style.display = 'block';
+        document.getElementById('authUsername').value = 'citizen';
+        document.getElementById('authPassword').value = 'citizen123';
+      }
+    };
+
+    window.toggleCitizenForm = function (e) {
+      if (e) e.preventDefault();
+      isRegisterMode = !isRegisterMode;
+      const citizenReg = document.getElementById('citizenRegisterSection');
+      const loginForm = document.getElementById('authLoginForm');
+      const link = document.getElementById('citizenToggleLink');
+
+      if (isRegisterMode) {
+        loginForm.style.display = 'none';
+        citizenReg.style.display = 'block';
+        link.textContent = '← Already registered? Back to Sign In';
+      } else {
+        loginForm.style.display = 'block';
+        citizenReg.style.display = 'none';
+        link.textContent = 'New Citizen? Create an account →';
+      }
+    };
+
+    window.fillQuickCreds = function (u, p) {
+      let role = 'officer';
+      if (u === 'admin') role = 'admin';
+      else if (u === 'citizen') role = 'citizen';
+      selectAuthTab(role);
+      document.getElementById('authUsername').value = u;
+      document.getElementById('authPassword').value = p;
+    };
+
+    window.handleAuthLogin = async function (e) {
+      if (e) e.preventDefault();
+      const username = document.getElementById('authUsername').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const errorAlert = document.getElementById('authErrorAlert');
+
+      try {
+        errorAlert.style.display = 'none';
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          throw new Error(data.message || 'Login failed');
+        }
+
+        setAuthSession(data.token, data.user);
+        closeLoginModal();
+
+        // Refresh workstation iframes so they load with the new officer/admin session
+        const frameCounter = document.getElementById('frame-counter');
+        const frameAdmin = document.getElementById('frame-admin');
+        if (frameCounter && frameCounter.src) frameCounter.src = frameCounter.dataset.src;
+        if (frameAdmin && frameAdmin.src) frameAdmin.src = frameAdmin.dataset.src;
+
+        if (pendingTargetTab) {
+          const target = pendingTargetTab;
+          pendingTargetTab = null;
+          switchTab(target);
+        }
+      } catch (err) {
+        errorAlert.textContent = err.message || 'Invalid credentials';
+        errorAlert.style.display = 'block';
+      }
+    };
+
+    window.handleCitizenRegister = async function (e) {
+      if (e) e.preventDefault();
+      const name = document.getElementById('regCitizenName').value.trim();
+      const phone = document.getElementById('regCitizenPhone').value.trim();
+      const username = document.getElementById('regCitizenUsername').value.trim();
+      const password = document.getElementById('regCitizenPassword').value;
+      const errorAlert = document.getElementById('authErrorAlert');
+
+      try {
+        errorAlert.style.display = 'none';
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, username, password })
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          throw new Error(data.message || 'Registration failed');
+        }
+
+        setAuthSession(data.token, data.user);
+        closeLoginModal();
+        alert(`Account created successfully! Welcome, ${data.user.name}.`);
+      } catch (err) {
+        errorAlert.textContent = err.message || 'Registration failed';
+        errorAlert.style.display = 'block';
+      }
+    };
+
+    window.logoutCurrentSession = async function () {
+      const token = getAuthToken();
+      if (token) {
+        try {
+          await fetch('/api/auth/logout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }
+          });
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      clearAuthSession();
+
+      // Refresh iframes
+      const frameCounter = document.getElementById('frame-counter');
+      const frameAdmin = document.getElementById('frame-admin');
+      if (frameCounter && frameCounter.src) frameCounter.src = frameCounter.dataset.src;
+      if (frameAdmin && frameAdmin.src) frameAdmin.src = frameAdmin.dataset.src;
+
+      switchTab('portal');
+    };
+
+    // ================= UNIFIED LOCALHOST TAB SWITCHER WITH AUTH GUARD =================
+    window.switchTab = function (tabId) {
+      const validTabs = ['portal', 'kiosk', 'display', 'counter', 'admin'];
+      if (!validTabs.includes(tabId)) tabId = 'portal';
+
+      const user = getAuthUser();
+
+      // AUTH GUARD 1: Counter Desk requires Officer or Admin
+      if (tabId === 'counter') {
+        if (!user || (user.role !== 'officer' && user.role !== 'admin')) {
+          pendingTargetTab = 'counter';
+          openLoginModal('officer', '⚠️ Officer Sign-In Required: Please sign in with Counter Staff credentials to operate Counter Desks.');
+          return;
+        }
+      }
+
+      // AUTH GUARD 2: Admin Center ONLY used for District Administrator
+      if (tabId === 'admin') {
+        if (!user || user.role !== 'admin') {
+          if (user && user.role !== 'admin') {
+            alert(`⛔ Access Denied: The Admin section is strictly restricted to District Administrators only.\n\nYour current account is "${user.name}" with role "${user.role.toUpperCase()}". You do not have authority to use or access the Admin Center.`);
+            return;
+          }
+          pendingTargetTab = 'admin';
+          openLoginModal('admin', '🛡️ District Administrator Access Control: The Admin section is strictly restricted to District Administrators only.');
+          return;
+        }
+      }
+
+      // Update Tab Navigation Buttons
+      document.querySelectorAll('.unified-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      // Update Views
+      const portalView = document.getElementById('view-portal');
+      const workstationViews = {
+        kiosk: document.getElementById('view-kiosk'),
+        display: document.getElementById('view-display'),
+        counter: document.getElementById('view-counter'),
+        admin: document.getElementById('view-admin')
+      };
+
+      if (tabId === 'portal') {
+        portalView.style.display = 'block';
+        Object.values(workstationViews).forEach(v => { if (v) v.style.display = 'none'; });
+        // Refresh quick stats
+        fetch('/api/state')
+          .then(r => r.json())
+          .then(res => { if (res.success && res.data) updateStats(res.data.metrics); })
+          .catch(console.error);
+      } else {
+        portalView.style.display = 'none';
+        Object.entries(workstationViews).forEach(([key, view]) => {
+          if (view) {
+            if (key === tabId) {
+              view.style.display = 'flex';
+              const frame = document.getElementById(`frame-${key}`);
+              if (frame && !frame.src) {
+                frame.src = frame.dataset.src;
+              }
+            } else {
+              view.style.display = 'none';
+            }
+          }
+        });
+      }
+
+      window.history.replaceState(null, '', '#' + tabId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function handleHashRoute() {
+      const hash = window.location.hash.replace('#', '').trim();
+      if (['portal', 'kiosk', 'display', 'counter', 'admin'].includes(hash)) {
+        switchTab(hash);
+      } else {
+        switchTab('portal');
+      }
+    }
+    window.addEventListener('hashchange', handleHashRoute);
+
+    // Initial check of active session
+    (async function verifyStoredSession() {
+      const token = getAuthToken();
+      if (token) {
+        try {
+          const res = await fetch('/api/auth/me', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success && data.user) {
+            setAuthSession(token, data.user);
+          } else {
+            clearAuthSession();
+          }
+        } catch (e) {
+          clearAuthSession();
+        }
+      } else {
+        updateAuthNavUI();
+      }
+      handleHashRoute();
+    })();
+
+    // Close modal on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLoginModal();
+    });
+
+    // ================= REAL-TIME LIVE SEARCH =================
+    const liveSearchInput = document.getElementById('liveSearchInput');
+    const liveSearchResults = document.getElementById('liveSearchResults');
+    const btnClearSearch = document.getElementById('btnClearSearch');
+    let searchDebounce = null;
+
+    liveSearchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim();
+      btnClearSearch.style.display = q ? 'flex' : 'none';
+
+      clearTimeout(searchDebounce);
+      if (!q) {
+        liveSearchResults.style.display = 'none';
+        liveSearchResults.innerHTML = '';
+        return;
+      }
+
+      searchDebounce = setTimeout(() => {
+        executeLiveSearch(q);
+      }, 200);
+    });
+
+    btnClearSearch.addEventListener('click', () => {
+      liveSearchInput.value = '';
+      btnClearSearch.style.display = 'none';
+      liveSearchResults.style.display = 'none';
+      liveSearchResults.innerHTML = '';
+      liveSearchInput.focus();
+    });
+
+    async function executeLiveSearch(query) {
+      try {
+        const res = await fetch(`/api/tokens/search?q=${encodeURIComponent(query)}`);
+        const json = await res.json();
+
+        if (json.success) {
+          renderSearchResults(json.data, query);
+        }
+      } catch (err) {
+        console.error('Search failed:', err);
+      }
+    }
+
+    function renderSearchResults(results, query) {
+      liveSearchResults.innerHTML = '';
+      liveSearchResults.style.display = 'block';
+
+      if (results.length === 0) {
+        liveSearchResults.innerHTML = `
+          <div style="text-align: center; color: #64748b; padding: 18px 10px;">
+            No matching tokens or citizens found for "<strong>${escapeHtml(query)}</strong>".
+          </div>
+        `;
+        return;
+      }
+
+      results.forEach(t => {
+        const item = document.createElement('div');
+        item.className = 'search-result-item';
+
+        let badgeClass = 'badge-waiting';
+        let statusText = 'WAITING IN LOBBY';
+        if (t.status === 'CALLED') { badgeClass = 'badge-called'; statusText = 'CALLED (PROCEED)'; }
+        else if (t.status === 'SERVING') { badgeClass = 'badge-serving'; statusText = 'NOW AT COUNTER'; }
+        else if (t.status === 'COMPLETED') { badgeClass = 'badge-completed'; statusText = 'COMPLETED'; }
+        else if (t.status === 'NO_SHOW') { badgeClass = 'badge-noshow'; statusText = 'NO-SHOW / MISSED'; }
+
+        const adminConfirmedBadge = t.adminConfirmed
+          ? '<span class="badge" style="background: #dcfce7; color: #15803d; border: 1px solid #86efac; font-size: 0.7rem;">✓ ADMIN CONFIRMED</span>'
+          : '';
+
+        item.innerHTML = `
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="result-token-code">${t.tokenNumber}</span>
+              <span class="badge ${badgeClass}" style="font-size: 0.72rem;">${statusText}</span>
+              ${adminConfirmedBadge}
+              ${t.isPriority ? '<span class="badge badge-priority" style="font-size: 0.7rem;">★ PRIORITY</span>' : ''}
+            </div>
+            <div style="font-size: 0.88rem; color: #334155; margin-top: 3px;">
+              <strong>${escapeHtml(t.citizenName || 'Citizen')}</strong> &bull; ${t.deptName}
+            </div>
+            <div style="font-size: 0.8rem; color: #64748b; margin-top: 2px;">
+              Desk: <strong>${t.counterName || 'Awaiting counter call'}</strong> &bull;
+              ${t.status === 'WAITING' ? `Ahead in line: <strong>${t.positionAhead}</strong>` : ''}
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.78rem; color: #64748b;">
+              Issued: ${t.createdAt ? new Date(t.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '-'}
+            </div>
+            <button onclick="switchTab('display')" style="background: none; border: none; cursor: pointer; display: inline-block; font-size: 0.75rem; color: #2563eb; font-weight: 600; margin-top: 6px; padding: 0;">
+              Watch on TV Display &rarr;
+            </button>
+          </div>
+        `;
+
+        liveSearchResults.appendChild(item);
+      });
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // ================= STATS SYNCHRONIZATION =================
+    function updateStats(metrics) {
+      if (!metrics) return;
+      document.getElementById('statIssued').textContent = metrics.totalIssued || 0;
+      document.getElementById('statWaiting').textContent = metrics.waitingCount || 0;
+      document.getElementById('statServing').textContent = metrics.servingCount || 0;
+      document.getElementById('statCompleted').textContent = metrics.completedCount || 0;
+      document.getElementById('statAvgWait').textContent = (metrics.avgWaitMinutes || 0) + ' min';
+    }
+
+    const socket = io();
+    socket.on('queue:init', (data) => updateStats(data.metrics));
+    socket.on('queue:update', (data) => {
+      if (data.state && data.state.metrics) updateStats(data.state.metrics);
+    });
+
+    fetch('/api/state')
+      .then(r => r.json())
+      .then(res => {
+        if (res.success && res.data) updateStats(res.data.metrics);
+      })
+      .catch(console.error);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1045 @@
+{
+  "date": "2026-11-29",
+  "departments": [
+    {
+      "id": "dept-rev",
+      "code": "REV",
+      "name": "Revenue & Land Records",
+      "description": "Land mutation, property tax, encumbrance certificates & title deeds",
+      "estimatedMinutes": 10,
+      "counterIds": [
+        "counter-1",
+        "counter-5"
+      ]
+    },
+    {
+      "id": "dept-id",
+      "code": "ID",
+      "name": "Civil Registry & Identity",
+      "description": "Aadhaar / National ID, birth/death & domicile/caste certificates",
+      "estimatedMinutes": 8,
+      "counterIds": [
+        "counter-2",
+        "counter-5"
+      ]
+    },
+    {
+      "id": "dept-trn",
+      "code": "TRN",
+      "name": "Transport & Driving Licenses",
+      "description": "Learner & permanent licenses, vehicle registration & permits",
+      "estimatedMinutes": 12,
+      "counterIds": [
+        "counter-3"
+      ]
+    },
+    {
+      "id": "dept-wel",
+      "code": "WEL",
+      "name": "Social Welfare & Pensions",
+      "description": "Senior citizen pensions, disability assistance & ration food security",
+      "estimatedMinutes": 10,
+      "counterIds": [
+        "counter-4",
+        "counter-5"
+      ]
+    },
+    {
+      "id": "dept-pgr",
+      "code": "PGR",
+      "name": "Public Grievance & Fee Counter",
+      "description": "Official complaints, RTI submissions & government fee collection",
+      "estimatedMinutes": 6,
+      "counterIds": [
+        "counter-6"
+      ]
+    }
+  ],
+  "counters": [
+    {
+      "id": "counter-1",
+      "name": "Counter 01",
+      "deptIds": [
+        "dept-rev"
+      ],
+      "officerName": "A. Sharma (Revenue Officer)",
+      "status": "OPEN",
+      "currentTokenId": null
+    },
+    {
+      "id": "counter-2",
+      "name": "Counter 02",
+      "deptIds": [
+        "dept-id"
+      ],
+      "officerName": "V. Patel (Identity Registrar)",
+      "status": "OPEN",
+      "currentTokenId": null
+    },
+    {
+      "id": "counter-3",
+      "name": "Counter 03",
+      "deptIds": [
+        "dept-trn"
+      ],
+      "officerName": "R. Singh (Transport Inspector)",
+      "status": "OPEN",
+      "currentTokenId": null
+    },
+    {
+      "id": "counter-4",
+      "name": "Counter 04",
+      "deptIds": [
+        "dept-wel"
+      ],
+      "officerName": "M. Rao (Welfare Officer)",
+      "status": "OPEN",
+      "currentTokenId": null
+    },
+    {
+      "id": "counter-5",
+      "name": "Counter 05 (Priority & Multi-Service)",
+      "deptIds": [
+        "dept-rev",
+        "dept-id",
+        "dept-wel"
+      ],
+      "officerName": "S. Banerjee (Senior Officer)",
+      "status": "OPEN",
+      "currentTokenId": null
+    },
+    {
+      "id": "counter-6",
+      "name": "Counter 06 (Grievance & Cashier)",
+      "deptIds": [
+        "dept-pgr"
+      ],
+      "officerName": "K. Deshmukh (Cashier & Admin)",
+      "status": "OPEN",
+      "currentTokenId": null
+    }
+  ],
+  "tokens": [
+    {
+      "id": "0ccbc4ee-9a8a-4af6-8c4e-3f6ff5b1bba7",
+      "tokenNumber": "REV-101",
+      "sequence": 101,
+      "deptId": "dept-pgr",
+      "deptCode": "PGR",
+      "deptName": "Public Grievance & Fee Counter",
+      "citizenName": "Ramesh Kumar",
+      "phone": "9876543210",
+      "category": "general",
+      "isPriority": true,
+      "priorityTier": 2,
+      "status": "COMPLETED",
+      "counterId": "counter-1",
+      "counterName": "Counter 01",
+      "officerName": "A. Sharma (Revenue Officer)",
+      "createdAt": "2026-11-29T10:52:34.107Z",
+      "calledAt": "2026-11-29T10:52:34.134Z",
+      "servedAt": null,
+      "completedAt": "2026-11-29T11:12:26.971Z",
+      "callCount": 2,
+      "adminConfirmed": true,
+      "confirmedAt": "2026-11-29T11:12:27.072Z",
+      "confirmedBy": "Magistrate",
+      "notes": "Transferred from Revenue & Land Records: Sent to Cashier for fee payment | Admin: Approved directly by District Administrator",
+      "history": [
+        {
+          "timestamp": "2026-11-29T10:52:34.107Z",
+          "status": "ISSUED",
+          "message": "Token issued for Revenue & Land Records (general category)"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.122Z",
+          "status": "CALLED",
+          "message": "Called to Counter 01 by A. Sharma (Revenue Officer)"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.126Z",
+          "status": "TRANSFERRED",
+          "message": "Transferred from Revenue & Land Records (Counter 01) to Public Grievance & Fee Counter. Reason: Sent to Cashier for fee payment"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.130Z",
+          "status": "COMPLETED",
+          "message": "Officially completed & confirmed under Administrator Authority by District Magistrate. Notes: Transferred from Revenue & Land Records: Sent to Cashier for fee payment | Admin: Approved directly by District Administrator"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.133Z",
+          "status": "REOPENED",
+          "message": "Re-opened into waiting line by District Administrator with elevated priority"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.134Z",
+          "status": "CALLED",
+          "message": "Called to Counter 01 by A. Sharma (Revenue Officer) (Selected by Officer)"
+        },
+        {
+          "timestamp": "2026-11-29T11:12:26.971Z",
+          "status": "COMPLETED",
+          "message": "Completed when next citizen was called"
+        },
+        {
+          "timestamp": "2026-11-29T11:12:27.072Z",
+          "status": "ADMIN_CONFIRMED",
+          "message": "Batch confirmed by Magistrate"
+        }
+      ]
+    },
+    {
+      "id": "2269813c-ee19-4b87-8471-dd7b5c50f9a1",
+      "tokenNumber": "REV-102",
+      "sequence": 102,
+      "deptId": "dept-rev",
+      "deptCode": "REV",
+      "deptName": "Revenue & Land Records",
+      "citizenName": "Shri Ram Prasad",
+      "phone": "9812345678",
+      "category": "senior",
+      "isPriority": true,
+      "priorityTier": 1,
+      "status": "COMPLETED",
+      "counterId": "counter-1",
+      "counterName": "Counter 01",
+      "officerName": "A. Sharma (Revenue Officer)",
+      "createdAt": "2026-11-29T10:52:34.108Z",
+      "calledAt": "2026-11-29T10:52:34.115Z",
+      "servedAt": "2026-11-29T10:52:34.118Z",
+      "completedAt": "2026-11-29T10:52:34.121Z",
+      "callCount": 2,
+      "adminConfirmed": true,
+      "confirmedAt": "2026-11-29T10:52:34.131Z",
+      "confirmedBy": "Chief Administrative Officer",
+      "notes": "Land deeds verified and updated",
+      "history": [
+        {
+          "timestamp": "2026-11-29T10:52:34.108Z",
+          "status": "ISSUED",
+          "message": "Token issued for Revenue & Land Records (senior category)"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.111Z",
+          "status": "CALLED",
+          "message": "Called to Counter 01 by A. Sharma (Revenue Officer)"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.115Z",
+          "status": "RECALLED",
+          "message": "Recalled to Counter 01 (Call #2)"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.118Z",
+          "status": "SERVING",
+          "message": "Citizen reached counter; service started by A. Sharma (Revenue Officer)"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.121Z",
+          "status": "COMPLETED_AT_DESK",
+          "message": "Desk service completed by A. Sharma (Revenue Officer). Pending Administrator Confirmation. Notes: Land deeds verified and updated"
+        },
+        {
+          "timestamp": "2026-11-29T10:52:34.131Z",
+          "status": "ADMIN_CONFIRMED",
+          "message": "Officially verified & confirmed by Chief Administrative Officer"
+        }
+      ]
+    },
+    {
+      "id": "3a28c1bb-28a1-47e6-a76e-03b52e3e5d67",
+      "tokenNumber": "REV-103",
+      "sequence": 103,
+      "deptId": "dept-rev",
+      "deptCode": "REV",
+      "deptName": "Revenue & Land Records",
+      "citizenName": "Verification Citizen",
+      "phone": "9876543210",
+      "category": "general",
+      "isPriority": false,
+      "priorityTier": 0,
+      "status": "COMPLETED",
+      "counterId": "counter-1",
+      "counterName": "Counter 01",
+      "officerName": "A. Sharma (Revenue Officer)",
+      "createdAt": "2026-11-29T11:12:26.919Z",
+      "calledAt": "2026-11-29T11:12:26.978Z",
+      "servedAt": "2026-11-29T11:12:26.985Z",
+      "completedAt": "2026-11-29T11:12:27.002Z",
+      "callCount": 2,
+      "adminConfirmed": true,
+      "confirmedAt": "2026-11-29T11:12:27.058Z",
+      "confirmedBy": "Magistrate",
+      "notes": "Verified and cleared at counter | Admin: Admin confirmed completion",
+      "history": [
+        {
+          "timestamp": "2026-11-29T11:12:26.919Z",
+          "status": "ISSUED",
+          "message": "Token issued for Revenue & Land Records (general category)"
+        },
+        {
+          "timestamp": "2026-11-29T11:12:26.971Z",
+          "status": "CALLED",
+          "message": "Called to Counter 01 by A. Sharma (Revenue Officer)"
+        },
+        {
+          "timestamp": "2026-11-29T11:12:26.978Z",
+          "status": "RECALLED",
+          "message": "Recalled to Counter 01 (Call #2)"
+        },
+        {
+          "timestamp": "2026-11-29T11:12:26.985Z",
+          "status": "SERVING",
+          "message": "Citizen reached counter; service started by A. Sharma (Revenue Officer)"
+        },
+        {
+          "timestamp": "2026-11-29T11:12:27.002Z",
+          "status": "COMPLETED_AT_DESK",
+          "message": "Desk service completed by A. Sharma (Revenue Officer). Pending Administrator Confirmation. Notes: Verified and cleared at counter"
+        },
+        {
+          "timestamp": "2026-11-29T11:12:27.058Z",
+          "status": "COMPLETED",
+          "message": "Officially completed & confirmed under Administrator Authority by Magistrate. Notes: Verified and cleared at counter | Admin: Admin confirmed completion"
+        }
+      ]
+    }
+  ],
+  "lastTokenSequence": {
+    "REV": 103,
+    "ID": 200,
+    "TRN": 300,
+    "WEL": 400,
+    "PGR": 500
+  },
+  "auditLogs": [
+    {
+      "id": "17f781c8-c033-488d-9bfe-ec6467283e32",
+      "timestamp": "2026-11-29T11:12:36.351Z",
+      "action": "USER_DELETED",
+      "details": {
+        "deletedUsername": "officer_test_1795950756300",
+        "deletedRole": "officer",
+        "deletedBy": "District Administrator"
+      }
+    },
+    {
+      "id": "d531f1fa-dd84-4069-800c-6efb171d0365",
+      "timestamp": "2026-11-29T11:12:36.328Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "officer_test_1795950756300",
+        "role": "officer",
+        "name": "R. K. Mishra (Senior Inspector)"
+      }
+    },
+    {
+      "id": "e6bddea7-11f1-4fd7-aa69-3f2a09ecf0dc",
+      "timestamp": "2026-11-29T11:12:36.312Z",
+      "action": "USER_CREATED",
+      "details": {
+        "createdUsername": "officer_test_1795950756300",
+        "role": "officer",
+        "createdBy": "District Administrator"
+      }
+    },
+    {
+      "id": "17a84b96-cd7e-4b7b-a5bb-e02a9c369bed",
+      "timestamp": "2026-11-29T11:12:36.282Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "test_cit_1795950756264",
+        "role": "citizen",
+        "name": "Test Citizen Resident"
+      }
+    },
+    {
+      "id": "4b1eb27c-15a8-4f49-b499-67c5268049b3",
+      "timestamp": "2026-11-29T11:12:36.281Z",
+      "action": "CITIZEN_REGISTERED",
+      "details": {
+        "username": "test_cit_1795950756264",
+        "name": "Test Citizen Resident"
+      }
+    },
+    {
+      "id": "ac22636d-4426-4507-bf5c-e449060b8af5",
+      "timestamp": "2026-11-29T11:12:36.228Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "citizen",
+        "role": "citizen",
+        "name": "Citizen User"
+      }
+    },
+    {
+      "id": "f93559cf-0b32-445d-841a-6ce75c99fd7b",
+      "timestamp": "2026-11-29T11:12:36.208Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "user",
+        "role": "officer",
+        "name": "A. Sharma (Revenue Officer)"
+      }
+    },
+    {
+      "id": "69f13fe1-63bc-4805-8568-4d2ff9977d48",
+      "timestamp": "2026-11-29T11:12:36.199Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "admin",
+        "role": "admin",
+        "name": "District Administrator"
+      }
+    },
+    {
+      "id": "71152f90-a577-4418-9ee6-89a85a001385",
+      "timestamp": "2026-11-29T11:12:27.072Z",
+      "action": "ADMIN_BATCH_CONFIRMED",
+      "details": {
+        "count": 1,
+        "adminName": "Magistrate"
+      }
+    },
+    {
+      "id": "3ae45c6e-9389-4376-a504-3f50a8796488",
+      "timestamp": "2026-11-29T11:12:27.058Z",
+      "action": "ADMIN_COMPLETED_AND_CONFIRMED",
+      "details": {
+        "tokenNumber": "REV-103",
+        "adminName": "Magistrate",
+        "notes": "Verified and cleared at counter | Admin: Admin confirmed completion"
+      }
+    },
+    {
+      "id": "c932b083-c243-44ff-a672-021e478cb3d4",
+      "timestamp": "2026-11-29T11:12:27.017Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "admin",
+        "role": "admin",
+        "name": "District Administrator"
+      }
+    },
+    {
+      "id": "4847fe14-1fa9-41f7-bf56-053771d56bed",
+      "timestamp": "2026-11-29T11:12:27.002Z",
+      "action": "DESK_SERVICE_COMPLETED",
+      "details": {
+        "tokenNumber": "REV-103",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "adminConfirmed": false,
+        "notes": "Verified and cleared at counter"
+      }
+    },
+    {
+      "id": "71699344-bb20-46e5-a811-05e41dd8b2bc",
+      "timestamp": "2026-11-29T11:12:26.985Z",
+      "action": "TOKEN_SERVING",
+      "details": {
+        "tokenNumber": "REV-103",
+        "counterId": "counter-1"
+      }
+    },
+    {
+      "id": "0c23cd62-8269-43f1-85f8-765eec0c014b",
+      "timestamp": "2026-11-29T11:12:26.978Z",
+      "action": "TOKEN_RECALLED",
+      "details": {
+        "tokenNumber": "REV-103",
+        "counterId": "counter-1",
+        "callCount": 2
+      }
+    },
+    {
+      "id": "fc76507a-2797-4eb0-9ce7-8aaea32b6572",
+      "timestamp": "2026-11-29T11:12:26.971Z",
+      "action": "TOKEN_CALLED",
+      "details": {
+        "tokenNumber": "REV-103",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "wasManuallySelected": false
+      }
+    },
+    {
+      "id": "ada2eb83-a29d-4ba1-9f5f-f38b1c04a725",
+      "timestamp": "2026-11-29T11:12:26.919Z",
+      "action": "TOKEN_ISSUED",
+      "details": {
+        "tokenNumber": "REV-103",
+        "deptId": "dept-rev",
+        "category": "general",
+        "citizenName": "Verification Citizen"
+      }
+    },
+    {
+      "id": "2f6d3159-9687-4c73-9929-2ddae298bdde",
+      "timestamp": "2026-11-29T10:52:34.134Z",
+      "action": "TOKEN_CALLED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "wasManuallySelected": true
+      }
+    },
+    {
+      "id": "2acfa206-2055-4559-a3c7-4b0c27740dc9",
+      "timestamp": "2026-11-29T10:52:34.133Z",
+      "action": "ADMIN_TOKEN_REOPENED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "adminName": "District Administrator"
+      }
+    },
+    {
+      "id": "3e765d70-9919-4d50-8401-fe3d34c939c0",
+      "timestamp": "2026-11-29T10:52:34.131Z",
+      "action": "ADMIN_TOKEN_CONFIRMED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "adminName": "Chief Administrative Officer",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ba9cd0ff-7e7e-41bc-b1c0-effd7b93aa60",
+      "timestamp": "2026-11-29T10:52:34.130Z",
+      "action": "ADMIN_COMPLETED_AND_CONFIRMED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "adminName": "District Magistrate",
+        "notes": "Transferred from Revenue & Land Records: Sent to Cashier for fee payment | Admin: Approved directly by District Administrator"
+      }
+    },
+    {
+      "id": "dee59096-7f07-4839-b111-6da54761b8f1",
+      "timestamp": "2026-11-29T10:52:34.126Z",
+      "action": "TOKEN_TRANSFERRED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "fromCounter": "Counter 01",
+        "targetDept": "Public Grievance & Fee Counter"
+      }
+    },
+    {
+      "id": "56f20359-a0c5-4b94-a5b9-1e922f6faee1",
+      "timestamp": "2026-11-29T10:52:34.122Z",
+      "action": "TOKEN_CALLED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "wasManuallySelected": false
+      }
+    },
+    {
+      "id": "aebf8504-6ca8-4ecd-8398-f18db75fe7b7",
+      "timestamp": "2026-11-29T10:52:34.121Z",
+      "action": "DESK_SERVICE_COMPLETED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "adminConfirmed": false,
+        "notes": "Land deeds verified and updated"
+      }
+    },
+    {
+      "id": "53c77abe-3ea0-46e9-b860-a46ccb49a402",
+      "timestamp": "2026-11-29T10:52:34.118Z",
+      "action": "TOKEN_SERVING",
+      "details": {
+        "tokenNumber": "REV-102",
+        "counterId": "counter-1"
+      }
+    },
+    {
+      "id": "56f8b3c0-bfed-4172-b641-e1ca1c1c04a3",
+      "timestamp": "2026-11-29T10:52:34.115Z",
+      "action": "TOKEN_RECALLED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "counterId": "counter-1",
+        "callCount": 2
+      }
+    },
+    {
+      "id": "3fb1bf78-6662-45e4-a89d-e8a304ec2f5d",
+      "timestamp": "2026-11-29T10:52:34.111Z",
+      "action": "TOKEN_CALLED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "wasManuallySelected": false
+      }
+    },
+    {
+      "id": "6b6b70a4-a864-4914-ad6f-55f612f4587b",
+      "timestamp": "2026-11-29T10:52:34.108Z",
+      "action": "TOKEN_ISSUED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "deptId": "dept-rev",
+        "category": "senior",
+        "citizenName": "Shri Ram Prasad"
+      }
+    },
+    {
+      "id": "d65c85ea-855b-4251-b14d-f9da1e04f52f",
+      "timestamp": "2026-11-29T10:52:34.107Z",
+      "action": "TOKEN_ISSUED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "deptId": "dept-rev",
+        "category": "general",
+        "citizenName": "Ramesh Kumar"
+      }
+    },
+    {
+      "id": "9b981be2-e83c-4107-8c34-8f48a1d3ba52",
+      "timestamp": "2026-11-29T10:52:34.103Z",
+      "action": "QUEUE_RESET",
+      "details": {
+        "message": "Queue reset by Administrator"
+      }
+    },
+    {
+      "id": "0f13ba83-f694-417b-b13a-86a87d8e8b14",
+      "timestamp": "2026-11-29T10:51:35.649Z",
+      "action": "TOKEN_CALLED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "wasManuallySelected": true
+      }
+    },
+    {
+      "id": "6c764470-927d-4766-aa13-f10dda59bf73",
+      "timestamp": "2026-11-29T10:51:35.648Z",
+      "action": "ADMIN_TOKEN_REOPENED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "adminName": "District Administrator"
+      }
+    },
+    {
+      "id": "cef78d80-91be-49b6-9788-c12641ba6449",
+      "timestamp": "2026-11-29T10:51:35.647Z",
+      "action": "ADMIN_TOKEN_CONFIRMED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "adminName": "Chief Administrative Officer",
+        "notes": ""
+      }
+    },
+    {
+      "id": "36d60a65-6dea-4032-95ac-71357dfcf48f",
+      "timestamp": "2026-11-29T10:51:35.646Z",
+      "action": "ADMIN_COMPLETED_AND_CONFIRMED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "adminName": "District Magistrate",
+        "notes": "Transferred from Revenue & Land Records: Sent to Cashier for fee payment | Admin: Approved directly by District Administrator"
+      }
+    },
+    {
+      "id": "721683e7-ee47-4d3e-afac-e02cb02eb43c",
+      "timestamp": "2026-11-29T10:51:35.645Z",
+      "action": "TOKEN_TRANSFERRED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "fromCounter": "Counter 01",
+        "targetDept": "Public Grievance & Fee Counter"
+      }
+    },
+    {
+      "id": "c5ce87e2-fc74-4a9c-a640-fb72dac8008c",
+      "timestamp": "2026-11-29T10:51:35.644Z",
+      "action": "TOKEN_CALLED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "wasManuallySelected": false
+      }
+    },
+    {
+      "id": "35138b86-697f-4eb1-94f4-f8ec371dcace",
+      "timestamp": "2026-11-29T10:51:35.644Z",
+      "action": "DESK_SERVICE_COMPLETED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "adminConfirmed": false,
+        "notes": "Land deeds verified and updated"
+      }
+    },
+    {
+      "id": "821faf86-5716-4a8f-b105-9f591b87b6e1",
+      "timestamp": "2026-11-29T10:51:35.642Z",
+      "action": "TOKEN_SERVING",
+      "details": {
+        "tokenNumber": "REV-102",
+        "counterId": "counter-1"
+      }
+    },
+    {
+      "id": "85c4107a-5fad-411a-aa67-fe7a9864a77e",
+      "timestamp": "2026-11-29T10:51:35.641Z",
+      "action": "TOKEN_RECALLED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "counterId": "counter-1",
+        "callCount": 2
+      }
+    },
+    {
+      "id": "b96e3d60-2adf-4e6a-8878-893380b1daf8",
+      "timestamp": "2026-11-29T10:51:35.640Z",
+      "action": "TOKEN_CALLED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "wasManuallySelected": false
+      }
+    },
+    {
+      "id": "238dca9a-0036-4624-8767-daf94710228a",
+      "timestamp": "2026-11-29T10:51:35.639Z",
+      "action": "TOKEN_ISSUED",
+      "details": {
+        "tokenNumber": "REV-102",
+        "deptId": "dept-rev",
+        "category": "senior",
+        "citizenName": "Shri Ram Prasad"
+      }
+    },
+    {
+      "id": "68ff4d47-2e48-4a20-8b7e-034b6c1843ca",
+      "timestamp": "2026-11-29T10:51:35.638Z",
+      "action": "TOKEN_ISSUED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "deptId": "dept-rev",
+        "category": "general",
+        "citizenName": "Ramesh Kumar"
+      }
+    },
+    {
+      "id": "593d81c3-f8a7-4532-8bc1-e6b4cf666824",
+      "timestamp": "2026-11-29T10:51:35.636Z",
+      "action": "QUEUE_RESET",
+      "details": {
+        "message": "Queue reset by Administrator"
+      }
+    },
+    {
+      "id": "41ad30df-ebdd-4eb9-ba42-bc6e0b4b7b8f",
+      "timestamp": "2026-11-29T10:45:01.617Z",
+      "action": "ADMIN_COMPLETED_AND_CONFIRMED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "adminName": "Magistrate",
+        "notes": "Verified and cleared at counter | Admin: Admin confirmed completion"
+      }
+    },
+    {
+      "id": "fefd0e4b-b2ee-4647-9e9c-0e6d7d5b7006",
+      "timestamp": "2026-11-29T10:45:01.594Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "admin",
+        "role": "admin",
+        "name": "District Administrator"
+      }
+    },
+    {
+      "id": "b399fe32-b48c-4585-95ba-e099b5bf987e",
+      "timestamp": "2026-11-29T10:45:01.586Z",
+      "action": "DESK_SERVICE_COMPLETED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "adminConfirmed": false,
+        "notes": "Verified and cleared at counter"
+      }
+    },
+    {
+      "id": "2114e3b1-156e-413e-834d-63ad410d64de",
+      "timestamp": "2026-11-29T10:45:01.570Z",
+      "action": "TOKEN_SERVING",
+      "details": {
+        "tokenNumber": "REV-101",
+        "counterId": "counter-1"
+      }
+    },
+    {
+      "id": "7796a341-651c-4f3c-9321-ecd2f82f745e",
+      "timestamp": "2026-11-29T10:45:01.562Z",
+      "action": "TOKEN_RECALLED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "counterId": "counter-1",
+        "callCount": 2
+      }
+    },
+    {
+      "id": "7017d929-f373-46a4-8ef4-8e3500f7cd6a",
+      "timestamp": "2026-11-29T10:45:01.554Z",
+      "action": "TOKEN_CALLED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "counterId": "counter-1",
+        "officerName": "A. Sharma (Revenue Officer)",
+        "wasManuallySelected": false
+      }
+    },
+    {
+      "id": "7c827ac7-764c-48ae-b1a7-c19b26ff260f",
+      "timestamp": "2026-11-29T10:45:01.506Z",
+      "action": "TOKEN_ISSUED",
+      "details": {
+        "tokenNumber": "REV-101",
+        "deptId": "dept-rev",
+        "category": "general",
+        "citizenName": "Verification Citizen"
+      }
+    },
+    {
+      "id": "d7ab7f2e-3e4d-4d40-955a-d137763a5d4b",
+      "timestamp": "2026-11-29T10:45:00.917Z",
+      "action": "USER_LOGOUT",
+      "details": {
+        "username": "admin",
+        "role": "admin"
+      }
+    },
+    {
+      "id": "c5edf343-5561-4017-854e-d4f85a439d81",
+      "timestamp": "2026-11-29T10:45:00.889Z",
+      "action": "USER_DELETED",
+      "details": {
+        "deletedUsername": "officer_test_1795949100884",
+        "deletedRole": "officer",
+        "deletedBy": "District Administrator"
+      }
+    },
+    {
+      "id": "8c83d264-01da-4881-b426-fa108f01cf8b",
+      "timestamp": "2026-11-29T10:45:00.886Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "officer_test_1795949100884",
+        "role": "officer",
+        "name": "R. K. Mishra (Senior Inspector)"
+      }
+    },
+    {
+      "id": "fcf3a745-c87c-4604-a734-91e503307710",
+      "timestamp": "2026-11-29T10:45:00.874Z",
+      "action": "USER_CREATED",
+      "details": {
+        "createdUsername": "officer_test_1795949100884",
+        "role": "officer",
+        "createdBy": "District Administrator"
+      }
+    },
+    {
+      "id": "2a9f23b9-e886-4d09-aa22-3fbfec71207e",
+      "timestamp": "2026-11-29T10:45:00.851Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "test_cit_1795949100854",
+        "role": "citizen",
+        "name": "Test Citizen Resident"
+      }
+    },
+    {
+      "id": "05579886-aac4-46f2-a390-e82f9a70ba5d",
+      "timestamp": "2026-11-29T10:45:00.850Z",
+      "action": "CITIZEN_REGISTERED",
+      "details": {
+        "username": "test_cit_1795949100854",
+        "name": "Test Citizen Resident"
+      }
+    },
+    {
+      "id": "e8dd22ac-e16e-4fbc-9f2f-7d252b33a5c9",
+      "timestamp": "2026-11-29T10:45:00.802Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "citizen",
+        "role": "citizen",
+        "name": "Citizen User"
+      }
+    },
+    {
+      "id": "313ef31c-f490-4016-9d7c-46efc7cb06b4",
+      "timestamp": "2026-11-29T10:45:00.799Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "user",
+        "role": "officer",
+        "name": "A. Sharma (Revenue Officer)"
+      }
+    },
+    {
+      "id": "70d1f5fc-fcb7-4ba9-bdb9-a115a9d40af6",
+      "timestamp": "2026-11-29T10:45:00.787Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "admin",
+        "role": "admin",
+        "name": "District Administrator"
+      }
+    },
+    {
+      "id": "17745966-ba97-4b0c-8ca4-2509390720e2",
+      "timestamp": "2026-11-29T10:45:00.485Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "admin",
+        "role": "admin",
+        "name": "District Administrator"
+      }
+    },
+    {
+      "id": "dac0386c-2067-4774-8126-d21ff94b7b5f",
+      "timestamp": "2026-11-29T10:45:00.454Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "citizen",
+        "role": "citizen",
+        "name": "Citizen User"
+      }
+    },
+    {
+      "id": "ab4cef39-01ab-4ba6-ba88-396100ea2f09",
+      "timestamp": "2026-11-29T10:45:00.392Z",
+      "action": "USER_LOGIN",
+      "details": {
+        "username": "user",
+        "role": "officer",
+        "name": "A. Sharma (Revenue Officer)"
+      }
+    }
+  ],
+  "users": [
+    {
+      "id": "user-admin",
+      "username": "admin",
+      "passwordHash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+      "name": "District Administrator",
+      "role": "admin",
+      "designation": "Head District Collector / Magistrate",
+      "department": "General Administration",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "user-officer-1",
+      "username": "user",
+      "passwordHash": "e606e38b0d8c19b24cf0ee3808183162ea7cd63ff7912dbb22b5e803286b4446",
+      "name": "A. Sharma (Revenue Officer)",
+      "role": "officer",
+      "counterId": "counter-1",
+      "designation": "Revenue Officer",
+      "department": "dept-rev",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "user-officer-2",
+      "username": "officer",
+      "passwordHash": "118b8d35a17bcf2c7d2d790509e12308dc6332c5d234f0098d2d6be6700bebb1",
+      "name": "V. Patel (Identity Registrar)",
+      "role": "officer",
+      "counterId": "counter-2",
+      "designation": "Identity Registrar",
+      "department": "dept-id",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "user-citizen",
+      "username": "citizen",
+      "passwordHash": "4b4b4c19fdc4b422ca5a52085c3ba8fd2087c62afb06dae791f8fb9c51c56b4b",
+      "name": "Citizen User",
+      "role": "citizen",
+      "phone": "9876543210",
+      "designation": "Citizen / Public",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "user-citizen-1795885240954",
+      "username": "test_cit_1795885240949",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "name": "Test Citizen Resident",
+      "role": "citizen",
+      "phone": "9899887766",
+      "designation": "Citizen / Public",
+      "department": "Public",
+      "createdAt": "2026-11-28T17:00:40.954Z"
+    },
+    {
+      "id": "user-citizen-1795886505514",
+      "username": "test_cit_1795886505518",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "name": "Test Citizen Resident",
+      "role": "citizen",
+      "phone": "9899887766",
+      "designation": "Citizen / Public",
+      "department": "Public",
+      "createdAt": "2026-11-28T17:21:45.514Z"
+    },
+    {
+      "id": "user-citizen-1795886527728",
+      "username": "test_cit_1795886527721",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "name": "Test Citizen Resident",
+      "role": "citizen",
+      "phone": "9899887766",
+      "designation": "Citizen / Public",
+      "department": "Public",
+      "createdAt": "2026-11-28T17:22:07.728Z"
+    },
+    {
+      "id": "user-citizen-1795886639898",
+      "username": "test_cit_1795886639885",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "name": "Test Citizen Resident",
+      "role": "citizen",
+      "phone": "9899887766",
+      "designation": "Citizen / Public",
+      "department": "Public",
+      "createdAt": "2026-11-28T17:23:59.898Z"
+    },
+    {
+      "id": "user-citizen-1795949100850",
+      "username": "test_cit_1795949100854",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "name": "Test Citizen Resident",
+      "role": "citizen",
+      "phone": "9899887766",
+      "designation": "Citizen / Public",
+      "department": "Public",
+      "createdAt": "2026-11-29T10:45:00.850Z"
+    },
+    {
+      "id": "user-citizen-1795950756281",
+      "username": "test_cit_1795950756264",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "name": "Test Citizen Resident",
+      "role": "citizen",
+      "phone": "9899887766",
+      "designation": "Citizen / Public",
+      "department": "Public",
+      "createdAt": "2026-11-29T11:12:36.281Z"
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Token Dispenser Kiosk | Government Citizen Service Center</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    .kiosk-container {
+      max-width: 1040px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .kiosk-instructions {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .kiosk-instructions h2 {
+      font-size: 1.8rem;
+      color: var(--gov-navy-900);
+      font-weight: 800;
+    }
+    .kiosk-instructions p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Department Selection Cards Grid */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+    .dept-card {
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .dept-card:hover {
+      border-color: var(--gov-navy-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .dept-card.selected {
+      border-color: var(--gov-blue-500);
+      background: #f0f7ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    .dept-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .dept-code-tag {
+      background: var(--gov-navy-800);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+    }
+    .dept-wait-badge {
+      font-size: 0.78rem;
+      color: var(--gov-amber-500);
+      background: var(--gov-amber-100);
+      padding: 4px 8px;
+      border-radius: 9999px;
+      font-weight: 600;
+    }
+    .dept-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gov-navy-900);
+      margin-bottom: 6px;
+    }
+    .dept-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      flex: 1;
+      margin-bottom: 14px;
+    }
+    .dept-counters-assigned {
+      font-size: 0.78rem;
+      color: var(--gov-navy-600);
+      font-weight: 600;
+    }
+
+    /* Citizen Details & Priority Category Selector */
+    .citizen-form-section {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-headline {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gov-navy-800);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .category-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .category-radio-card {
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+    .category-radio-card:hover {
+      border-color: #cbd5e1;
+    }
+    .category-radio-card.active {
+      border-color: var(--gov-purple-600);
+      background: #faf5ff;
+    }
+    .category-radio-card.active.general {
+      border-color: var(--gov-navy-700);
+      background: #f8fafc;
+    }
+    .cat-icon {
+      font-size: 1.6rem;
+    }
+    .cat-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gov-navy-900);
+    }
+    .cat-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Generated Token Modal & Slip */
+    .slip-container {
+      background: #ffffff;
+      border: 2px dashed #0f172a;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      margin: 16px 0;
+      background-color: #fffefb;
+    }
+    .slip-national-emblem {
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+    .slip-title {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+    }
+    .slip-sub {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .slip-token-box {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      margin: 12px auto;
+      max-width: 260px;
+    }
+    .slip-token-number {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: #f8fafc;
+    }
+    .slip-token-dept {
+      font-size: 0.85rem;
+      margin-top: 6px;
+      color: #cbd5e1;
+    }
+    .slip-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+      text-align: left;
+      font-size: 0.85rem;
+      border-top: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 10px 0;
+    }
+    .slip-meta-item strong {
+      display: block;
+      color: #64748b;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    .slip-meta-item span {
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .slip-barcode {
+      font-family: monospace;
+      font-size: 1.1rem;
+      letter-spacing: 6px;
+      margin-top: 8px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Official Top Bar -->
+  <div class="gov-top-bar no-print">
+    <div class="official-badge">
+      <span class="emblem">🏛️</span>
+      <span>SEVA KENDRA CITIZEN KIOSK &bull; SELF-SERVICE TICKET DISPENSER</span>
+    </div>
+    <div class="no-print">
+      <a href="/" target="_top" onclick="if (window.parent && window.parent.switchTab) { window.parent.switchTab('portal'); return false; }" style="color: #ffffff; text-decoration: none; font-size: 0.82rem;">&larr; Back to Portal</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="gov-header no-print">
+    <div class="gov-brand">
+      <div class="gov-logo-badge">🖨️</div>
+      <div class="gov-title">
+        <h1>Citizen Self-Service Token Dispenser</h1>
+        <p>Please select your service department to generate a queue token slip</p>
+      </div>
+    </div>
+    <div class="gov-nav-links">
+      <a href="/display.html" target="_blank">📺 Open TV Screen</a>
+      <a href="/counter.html" target="_blank">👨‍💼 Counter Desk</a>
+    </div>
+  </header>
+
+  <main class="kiosk-container no-print">
+    <div class="kiosk-instructions">
+      <h2>Step 1: Select Your Service Department</h2>
+      <p>Touch or click on the service category you are visiting for today</p>
+    </div>
+
+    <!-- Departments Grid -->
+    <div class="dept-grid" id="departmentsContainer">
+      <div style="text-align:center; padding: 40px; color: var(--text-muted); grid-column: 1 / -1;">
+        Loading government departments...
+      </div>
+    </div>
+
+    <!-- Citizen Info & Priority Section -->
+    <div class="citizen-form-section">
+      <div class="section-headline">
+        <span>Step 2: Citizen Category & Contact (Optional)</span>
+      </div>
+
+      <!-- Priority Category Selector -->
+      <label class="form-label">Select Citizen Category (Assistance & Priority Queueing):</label>
+      <div class="category-options">
+        <div class="category-radio-card general active" data-category="general">
+          <div class="cat-icon">👤</div>
+          <div class="cat-info">
+            <h4>General Citizen</h4>
+            <p>Standard queue token</p>
+          </div>
+        </div>
+
+        <div class="category-radio-card" data-category="senior">
+          <div class="cat-icon">👴</div>
+          <div class="cat-info">
+            <h4>Senior Citizen (60+)</h4>
+            <p>Fast-track priority pass</p>
+          </div>
+        </div>
+
+        <div class="category-radio-card" data-category="disability">
+          <div class="cat-icon">♿</div>
+          <div class="cat-info">
+            <h4>Differently Abled (PwD)</h4>
+            <p>High-priority assistance</p>
+          </div>
+        </div>
+
+        <div class="category-radio-card" data-category="pregnant">
+          <div class="cat-icon">🤱</div>
+          <div class="cat-info">
+            <h4>Expectant Mother / Infant</h4>
+            <p>Priority special pass</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="citizenName">Citizen Full Name (Optional):</label>
+          <input type="text" id="citizenName" class="form-control" placeholder="e.g. Ramesh Kumar" maxlength="50">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="citizenPhone">Mobile Number (Optional for SMS/Receipt):</label>
+          <input type="tel" id="citizenPhone" class="form-control" placeholder="e.g. 9876543210" maxlength="15">
+        </div>
+      </div>
+
+      <div style="text-align: right; margin-top: 10px;">
+        <button id="btnGenerateToken" class="btn btn-primary btn-lg" style="min-width: 240px;" disabled>
+          <span>🖨️ Issue Token Slip</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal for Generated Token -->
+  <div class="modal-overlay" id="tokenModal">
+    <div class="modal-content">
+      <div class="gov-card-header">
+        <div class="gov-card-title">
+          <span>✅ Token Generated Successfully</span>
+        </div>
+        <button class="btn btn-secondary" style="padding: 4px 10px;" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="gov-card-body" style="text-align: center;">
+        
+        <div class="slip-container" id="printableTicket">
+          <div class="slip-national-emblem">🏛️</div>
+          <div class="slip-title">Government Citizen Service Center</div>
+          <div class="slip-sub">District Administrative Complex &bull; Token Slip</div>
+
+          <div class="slip-token-box">
+            <div class="slip-token-number" id="modalTokenNumber">REV-101</div>
+            <div class="slip-token-dept" id="modalTokenDept">Revenue & Land Records</div>
+          </div>
+
+          <div id="modalPriorityBanner" style="display: none; margin-bottom: 8px;">
+            <span class="badge badge-priority">★ PRIORITY PASS &bull; FAST-TRACK</span>
+          </div>
+
+          <div class="slip-meta-grid">
+            <div class="slip-meta-item">
+              <strong>Citizen</strong>
+              <span id="modalCitizenName">Citizen</span>
+            </div>
+            <div class="slip-meta-item">
+              <strong>Category</strong>
+              <span id="modalCategory">General</span>
+            </div>
+            <div class="slip-meta-item">
+              <strong>Citizens Ahead</strong>
+              <span id="modalWaitingAhead">0</span>
+            </div>
+            <div class="slip-meta-item">
+              <strong>Est. Wait Time</strong>
+              <span id="modalEstWait">~10 mins</span>
+            </div>
+          </div>
+
+          <div style="font-size: 0.8rem; color: #475569; margin: 8px 0;">
+            Issued on: <span id="modalIssuedTime"></span>
+          </div>
+
+          <div class="slip-barcode">||| | ||||| || |||| |||</div>
+          <div style="font-size: 0.72rem; color: #64748b; margin-top: 6px;">
+            Please watch the Waiting Hall TV Display screen for your token call. Keep required original documents ready.
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; margin-top: 18px;" class="no-print">
+          <button class="btn btn-success btn-lg" id="btnPrintSlip">
+            <span>🖨️ Print Ticket (80mm Thermal)</span>
+          </button>
+          <button class="btn btn-secondary btn-lg" id="btnDone">
+            <span>Done / Next Citizen</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/kiosk.js"></script>
+</body>
+</html>
